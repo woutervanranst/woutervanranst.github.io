@@ -306,7 +306,17 @@ npm run cli -- nl zorpen --mood indicative --tense past --person 1 --number sing
 # ik zorpte
 ```
 
-I then prompted for a Verbodrome reincarnation as a mockup in Claude Design and let Fable implement it:
+I then prompted for a Verbodrome reincarnation as a mockup in Claude Design:
+
+```
+i want to make a website to train french conjugations.
+it is touch/click friendly. the background is an image that symbolizes the french language/culture.
+be super creative and make it very engaging. 
+in the center of the screen, the dutch text will be in big "ik zal zijn" and then below are 
+10 options out of which the user needs to select the right one (eg. je serai, je suis, j'etais, ...)
+```
+
+After some tweaks, I let Fable implement it:
 
 ```
 Consider this Claude Design project. Implement it.
