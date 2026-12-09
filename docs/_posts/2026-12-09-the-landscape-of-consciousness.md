@@ -32,112 +32,159 @@ Kuhn points out that his last two categories do not sit on that materialism-to-i
 
 Kuhn groups the field into 10 top-level categories, with 12 subcategories under Materialism. Here is every theory, tradition, and thinker mentioned in the conversation.
 
-### 1. Materialism
+### 1. [Materialism](https://en.wikipedia.org/wiki/Materialism)
 
 Materialism accounts for roughly half of all theories on Kuhn's map. The common thread is that consciousness is reducible in principle and open to the scientific method.
 
-1. Philosophical materialism:
-   - Weak or reductive emergence (like the wetness of water emerging from H2O bonding angles).
-   - Identity theory and radical identity theory (David Papineau: mental states are strictly identical to physical states, like the Morning Star and Evening Star).
-   - Functionalism.
-2. Eliminative materialism and illusionism:
-   - Eliminative materialism and illusionism (elevated to its own subcategory at David Chalmers' suggestion; Daniel Dennett and Patricia Churchland's *Neurophilosophy* are both referenced).
-3. Neurobiological theories:
-   - Biological naturalism (John Searle: the brain produces consciousness the way kidneys produce urine).
-   - Neural Darwinism and neural circuitry (Gerald Edelman).
-   - Global Workspace Theory, or GWT (frontal-cortex broadcasting, "fame in the brain", tested against IIT in an adversarial collaboration).
-   - Neural Correlates of Consciousness, or NCC (Francis Crick and Christof Koch's 1990 framework).
-4. Electromagnetic field (EM) theories:
-   - General Resonance Theory (Tam Hunt and Jonathan Schooler).
-   - Analog brainwave theory (Earl Miller at MIT).
-   - CEMI and broader electromagnetic field theories (Johnjoe McFadden, Susan Pockett, Mostyn Jones).
-5. Computational functionalism:
-   - Classical computational functionalism (Hilary Putnam).
-   - Conscious Turing Machine (Lenore, Manuel, and Avrim Blum). Kuhn notes that most AI-consciousness policy debates implicitly assume this single third-level theory.
-6. Homeostatic and affective theories:
-   - Homeostatic and affective theory (Antonio Damasio, who treats emotion as the original generator of consciousness).
-   - Free Energy Principle and Active Inference (Karl Friston).
-7. Embodied and enactivism:
-   - Embodied cognition and enactivism (consciousness requires interaction between body and environment).
-   - Extended brain and extended mind theories.
-   - Neurophenomenology (Francisco Varela and Evan Thompson).
-8. Relationalism:
-   - Strange loops (Douglas Hofstadter).
-   - Qualia structure and relations between qualia (Nao Tsuchiya).
-   - Sensory and relational consciousness (Nicholas Humphrey).
-9. First-order representationalism (FOR), where direct sensory representation is the seat of consciousness.
-10. Higher-order representationalism (HOT / HOR), where consciousness requires a second-order thought about a thought.
-11. Language theories, added after peer review (Noam Chomsky is referenced).
-12. Phylogenetic and evolutionary theories, where evolutionary mechanisms directly generate consciousness.
+#### 1.1 Philosophical materialism
 
-### 2. Non-reductive physicalism
+1. Weak or reductive [emergence](https://en.wikipedia.org/wiki/Emergence) (like the wetness of water emerging from H2O bonding angles).
+2. [Identity theory](https://en.wikipedia.org/wiki/Type_physicalism) and radical identity theory (David Papineau: mental states are strictly identical to physical states, like the Morning Star and Evening Star).
+3. [Functionalism](https://en.wikipedia.org/wiki/Functionalism_%28philosophy_of_mind%29).
 
-- Strong emergence and top-down causation (the world is 100% physical, yet mental states are in principle irreducible to fundamental physics).
-- Theistic or Christian non-reductive physicalism (Peter van Inwagen and Nancey Murphy: strictly physicalist about the mind and person, while still believing in God and resurrection).
+#### 1.2 [Eliminative materialism](https://en.wikipedia.org/wiki/Eliminative_materialism) and [illusionism](https://en.wikipedia.org/wiki/Illusionism_%28philosophy_of_mind%29)
 
-### 3. Quantum and dimensional theories
+{:start="4"}
+4. Eliminative materialism and illusionism (elevated to its own subcategory at David Chalmers' suggestion; Daniel Dennett and Patricia Churchland's [*Neurophilosophy*](https://en.wikipedia.org/wiki/Neurophilosophy) are both referenced).
 
-- Orchestrated Objective Reduction, or Orch-OR (Roger Penrose and Stuart Hameroff: wave-function collapse in microtubules).
-- Wave-function formation quantum theory (Hartmut Neven: consciousness tied to formation rather than collapse).
-- Subcellular, cellular, and brain-wide quantum entanglement variants.
-- Hyperdimensional and dimensional theories (Bernard Carr: extra dimensions linked in part with parapsychology).
+#### 1.3 Neurobiological theories
+
+{:start="5"}
+5. [Biological naturalism](https://en.wikipedia.org/wiki/Biological_naturalism) (John Searle: the brain produces consciousness the way kidneys produce urine).
+6. [Neural Darwinism](https://en.wikipedia.org/wiki/Neural_Darwinism) and neural circuitry (Gerald Edelman).
+7. [Global Workspace Theory](https://en.wikipedia.org/wiki/Global_workspace_theory), or GWT (frontal-cortex broadcasting, "fame in the brain", tested against IIT in an adversarial collaboration).
+8. [Neural Correlates of Consciousness](https://en.wikipedia.org/wiki/Neural_correlates_of_consciousness), or NCC (Francis Crick and Christof Koch's 1990 framework).
+
+#### 1.4 [Electromagnetic field (EM) theories](https://en.wikipedia.org/wiki/Electromagnetic_theories_of_consciousness)
+
+{:start="9"}
+9. General Resonance Theory (Tam Hunt and Jonathan Schooler).
+10. Analog brainwave theory (Earl Miller at MIT).
+11. CEMI and broader electromagnetic field theories (Johnjoe McFadden, Susan Pockett, Mostyn Jones).
+
+#### 1.5 [Computational functionalism](https://en.wikipedia.org/wiki/Computational_theory_of_mind)
+
+{:start="12"}
+12. Classical computational functionalism (Hilary Putnam).
+13. Conscious Turing Machine (Lenore, Manuel, and Avrim Blum). Kuhn notes that most AI-consciousness policy debates implicitly assume this single third-level theory.
+
+#### 1.6 Homeostatic and affective theories
+
+{:start="14"}
+14. Homeostatic and affective theory (Antonio Damasio, who treats emotion as the original generator of consciousness).
+15. [Free Energy Principle](https://en.wikipedia.org/wiki/Free_energy_principle) and [Active Inference](https://en.wikipedia.org/wiki/Free_energy_principle#Active_inference) (Karl Friston).
+
+#### 1.7 Embodied and enactivism
+
+{:start="16"}
+16. [Embodied cognition](https://en.wikipedia.org/wiki/Embodied_cognition) and [enactivism](https://en.wikipedia.org/wiki/Enactivism) (consciousness requires interaction between body and environment).
+17. Extended brain and [extended mind theories](https://en.wikipedia.org/wiki/Extended_mind_thesis).
+18. [Neurophenomenology](https://en.wikipedia.org/wiki/Neurophenomenology) (Francisco Varela and Evan Thompson).
+
+#### 1.8 Relationalism
+
+{:start="19"}
+19. [Strange loops](https://en.wikipedia.org/wiki/Strange_loop) (Douglas Hofstadter).
+20. [Qualia](https://en.wikipedia.org/wiki/Qualia) structure and relations between qualia (Nao Tsuchiya).
+21. Sensory and relational consciousness (Nicholas Humphrey).
+
+#### 1.9 First-order representationalism (FOR)
+
+{:start="22"}
+22. First-order representationalism, where direct sensory representation is the seat of consciousness.
+
+#### 1.10 [Higher-order representationalism](https://en.wikipedia.org/wiki/Higher-order_theories_of_consciousness) (HOT / HOR)
+
+{:start="23"}
+23. Higher-order representationalism, where consciousness requires a second-order thought about a thought.
+
+#### 1.11 Language theories
+
+{:start="24"}
+24. Language-based theories of consciousness, added after peer review (Noam Chomsky is referenced).
+
+#### 1.12 Phylogenetic and evolutionary theories
+
+{:start="25"}
+25. Phylogenetic and evolutionary theories, where evolutionary mechanisms directly generate consciousness.
+
+### 2. [Non-reductive physicalism](https://en.wikipedia.org/wiki/Philosophy_of_mind#Non-reductive_physicalism)
+
+{:start="26"}
+26. Strong [emergence](https://en.wikipedia.org/wiki/Emergentism) and [top-down causation](https://en.wikipedia.org/wiki/Downward_causation) (the world is 100% physical, yet mental states are in principle irreducible to fundamental physics).
+27. Theistic or [Christian non-reductive physicalism](https://en.wikipedia.org/wiki/Materialism_and_Christianity) (Peter van Inwagen and Nancey Murphy: strictly physicalist about the mind and person, while still believing in God and resurrection).
+
+### 3. [Quantum](https://en.wikipedia.org/wiki/Quantum_mind) and dimensional theories
+
+{:start="28"}
+28. [Orchestrated Objective Reduction](https://en.wikipedia.org/wiki/Orchestrated_objective_reduction), or Orch-OR (Roger Penrose and Stuart Hameroff: wave-function collapse in microtubules).
+29. Wave-function formation quantum theory (Hartmut Neven: consciousness tied to formation rather than collapse).
+30. Subcellular, cellular, and brain-wide [quantum entanglement](https://en.wikipedia.org/wiki/Quantum_entanglement) variants.
+31. Hyperdimensional and dimensional theories (Bernard Carr: extra dimensions linked in part with parapsychology).
 
 ### 4. Information theories
 
-- Integrated Information Theory, or IIT (Giulio Tononi and Christof Koch: information as ontologically fundamental, with a clinical Phi measure, a high-dimensional qualia space, and a posterior-cortex prediction contrasted with GWT; criticized as pseudoscience in a letter signed by 124 researchers).
+{:start="32"}
+32. [Integrated Information Theory](https://en.wikipedia.org/wiki/Integrated_information_theory), or IIT (Giulio Tononi and Christof Koch: information as ontologically fundamental, with a clinical Phi measure, a high-dimensional qualia space, and a posterior-cortex prediction contrasted with GWT; criticized as pseudoscience in a letter signed by 124 researchers).
 
-### 5. Panpsychisms
+### 5. [Panpsychisms](https://en.wikipedia.org/wiki/Panpsychism)
 
-In panpsychism, the physical world and consciousness hold equal ontological status. The main hurdle is the combination problem (how tiny pieces of consciousness add up to ours), and Searle once dismissed it as "a thin layer of jam over the whole universe".
+In panpsychism, the physical world and consciousness hold equal ontological status. The main hurdle is the [combination problem](https://en.wikipedia.org/wiki/Panpsychism#Combination_problem) (how tiny pieces of consciousness add up to ours), and Searle once dismissed it as "a thin layer of jam over the whole universe".
 
-- Micropsychism and classical panpsychism (Galen Strawson's "realistic materialism", Philip Goff).
-- Panprotopsychism (fundamental constituents carry proto-conscious properties).
-- Cosmopsychism (the entire universe is the primary conscious subject while the physical world keeps equal ontological status).
+{:start="33"}
+33. Micropsychism and classical [panpsychism](https://en.wikipedia.org/wiki/Panpsychism) (Galen Strawson's "realistic materialism", Philip Goff).
+34. [Panprotopsychism](https://en.wikipedia.org/wiki/Panpsychism#Panprotopsychism) (fundamental constituents carry proto-conscious properties).
+35. [Cosmopsychism](https://en.wikipedia.org/wiki/Panpsychism#Cosmopsychism) (the entire universe is the primary conscious subject while the physical world keeps equal ontological status).
 
-### 6. Monisms
+### 6. [Monisms](https://en.wikipedia.org/wiki/Monism)
 
 Monisms propose one underlying kind of stuff with both physical and mental expressions.
 
-- Russellian monism.
-- Anomalous monism (Donald Davidson: mental events cause physical events, causation requires strict laws, yet there are no psychophysical laws, yielding token identity).
-- Dual-aspect monism (one reality with two expressions; Baruch Spinoza is referenced).
+{:start="36"}
+36. [Russellian monism](https://en.wikipedia.org/wiki/Neutral_monism#Russellian_monism).
+37. [Anomalous monism](https://en.wikipedia.org/wiki/Anomalous_monism) (Donald Davidson: mental events cause physical events, causation requires strict laws, yet there are no psychophysical laws, yielding [token identity](https://en.wikipedia.org/wiki/Physicalism#Token_physicalism)).
+38. [Dual-aspect monism](https://en.wikipedia.org/wiki/Double-aspect_theory) (one reality with two expressions; Baruch Spinoza is referenced).
 
-### 7. Dualisms
+### 7. [Dualisms](https://en.wikipedia.org/wiki/Mind%E2%80%93body_dualism)
 
-Dualisms treat mind and matter as ontologically distinct, which brings up the classic interaction problem.
+Dualisms treat mind and matter as ontologically distinct, which brings up the classic [interaction problem](https://en.wikipedia.org/wiki/Interactionism_%28philosophy_of_mind%29).
 
-- Substance dualism or Cartesian dualism (René Descartes, Richard Swinburne).
-- Property dualism (one physical stuff, with irreducible and ontologically real mental properties).
-- Emergent dualism (sufficient physical complexity produces a non-physical mental element via meta-psychophysical laws, discussed via Swinburne).
-- Abrahamic immortal-soul theories (Judaism, Christianity, Islam).
+{:start="39"}
+39. [Substance dualism](https://en.wikipedia.org/wiki/Mind%E2%80%93body_dualism#Substance_dualism) or Cartesian dualism (René Descartes, Richard Swinburne).
+40. [Property dualism](https://en.wikipedia.org/wiki/Property_dualism) (one physical stuff, with irreducible and ontologically real mental properties).
+41. [Emergent dualism](https://en.wikipedia.org/wiki/Mind%E2%80%93body_dualism#Emergent_dualism) (sufficient physical complexity produces a non-physical mental element via meta-psychophysical laws, discussed via Swinburne).
+42. Abrahamic immortal-[soul](https://en.wikipedia.org/wiki/Soul) theories (Judaism, Christianity, Islam).
 
-### 8. Idealisms
+### 8. [Idealisms](https://en.wikipedia.org/wiki/Idealism)
 
 Idealisms put consciousness first and treat the physical world as derivative or illusory, trading the combination problem for the decombination problem.
 
-- Cosmic or non-personal idealism (matter is derivative of a non-personal, possibly complexity-seeking cosmic consciousness).
-- Theistic idealism (the Abrahamic God as the primary source creating consciousness).
-- Advaita Vedanta (Hindu non-dual philosophy rooted in the Upanishads, where the physical world is illusion).
-- Kashmir Shaivism, Sri Aurobindo, and Sri Ramana Maharshi.
-- Buddhism and Daoism (*Tao Te Ching*).
-- Anthroposophy (Rudolf Steiner).
-- Folk religion theories (African and Chinese folk traditions).
+{:start="43"}
+43. Cosmic or non-personal [idealism](https://en.wikipedia.org/wiki/Objective_idealism) (matter is derivative of a non-personal, possibly complexity-seeking cosmic consciousness).
+44. Theistic idealism (the Abrahamic God as the primary source creating consciousness).
+45. [Advaita Vedanta](https://en.wikipedia.org/wiki/Advaita_Vedanta) (Hindu non-dual philosophy rooted in the [Upanishads](https://en.wikipedia.org/wiki/Upanishads), where the physical world is illusion).
+46. [Kashmir Shaivism](https://en.wikipedia.org/wiki/Kashmir_Shaivism), [Sri Aurobindo](https://en.wikipedia.org/wiki/Sri_Aurobindo), and [Sri Ramana Maharshi](https://en.wikipedia.org/wiki/Ramana_Maharshi).
+47. [Buddhism](https://en.wikipedia.org/wiki/Buddhism) and [Daoism](https://en.wikipedia.org/wiki/Taoism) ([*Tao Te Ching*](https://en.wikipedia.org/wiki/Tao_Te_Ching)).
+48. [Anthroposophy](https://en.wikipedia.org/wiki/Anthroposophy) ([Rudolf Steiner](https://en.wikipedia.org/wiki/Rudolf_Steiner)).
+49. [Folk religion](https://en.wikipedia.org/wiki/Folk_religion) theories (African and Chinese folk traditions).
 
 ### 9. Anomalous and altered states
 
 These theories start from unusual first-person experiences rather than abstract ontology.
 
-- Psychedelic-informed theories and the reducing-valve or filter theory (Aldous Huxley's valve metaphor; Philip Goff's 5-MeO-DMT experience and ego death).
-- Near-death experience (NDE) and out-of-body experience (OBE) theories.
-- Meditative and contemplative state theories (Thomas Metzinger on pure consciousness is also mentioned at the end of the video).
-- ESP, parapsychological, and religious or mystical experience theories.
+{:start="50"}
+50. Psychedelic-informed theories and the [reducing-valve or filter theory](https://en.wikipedia.org/wiki/Mind_at_Large) (Aldous Huxley's valve metaphor from [*The Doors of Perception*](https://en.wikipedia.org/wiki/The_Doors_of_Perception); Philip Goff's [5-MeO-DMT](https://en.wikipedia.org/wiki/5-MeO-DMT) experience and [ego death](https://en.wikipedia.org/wiki/Ego_death)).
+51. [Near-death experience](https://en.wikipedia.org/wiki/Near-death_experience) (NDE) and [out-of-body experience](https://en.wikipedia.org/wiki/Out-of-body_experience) (OBE) theories.
+52. [Meditative](https://en.wikipedia.org/wiki/Meditation) and contemplative state theories (Thomas Metzinger on pure consciousness is also mentioned at the end of the video).
+53. [ESP](https://en.wikipedia.org/wiki/Extrasensory_perception), [parapsychological](https://en.wikipedia.org/wiki/Parapsychology), and religious or [mystical experience](https://en.wikipedia.org/wiki/Mysticism) theories.
 
 ### 10. Challenge theories
 
 Challenge theories push back on how the problem is framed or on whether human minds can solve it at all.
 
-- Mysterianism or cognitive closure (Colin McGinn: human brains evolved to survive on the savannah, not to solve consciousness).
-- Possibilianism (David Eagleman: holding multiple possibilities open).
-- Anti-neuromania and humanist non-reductionism (Raymond Tallis: a firm atheist who still rejects neurobiological reductionism).
-- Subjective anti-reductionist realism (Thomas Nagel's "What Is It Like to Be a Bat?": another atheist who argues third-person physics misses first-person subjectivity).
-- Teleological or retro-selecting quantum-history cosmology (Paul Davies, building on John Wheeler: future consciousness back-selects the quantum histories that produce it).
+{:start="54"}
+54. [Mysterianism](https://en.wikipedia.org/wiki/New_mysterianism) or [cognitive closure](https://en.wikipedia.org/wiki/Cognitive_closure_%28philosophy%29) (Colin McGinn: human brains evolved to survive on the savannah, not to solve consciousness).
+55. [Possibilianism](https://en.wikipedia.org/wiki/Possibilianism) (David Eagleman: holding multiple possibilities open).
+56. Anti-neuromania and humanist non-reductionism (Raymond Tallis: a firm atheist who still rejects neurobiological reductionism).
+57. Subjective anti-reductionist realism (Thomas Nagel's ["What Is It Like to Be a Bat?"](https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F) and [*Mind and Cosmos*](https://en.wikipedia.org/wiki/Mind_and_Cosmos): another atheist who argues third-person physics misses first-person subjectivity).
+58. Teleological or retro-selecting quantum-history cosmology (Paul Davies, building on John Wheeler's [participatory anthropic principle](https://en.wikipedia.org/wiki/Anthropic_principle): future consciousness back-selects the quantum histories that produce it).
