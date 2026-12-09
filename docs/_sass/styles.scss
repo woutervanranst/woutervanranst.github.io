@@ -26,3 +26,21 @@ header.masthead.masthead-home .overlay {
   font-size: 0.9em;
   color: #6c757d;
 }
+
+.post-content a:not(.btn) {
+  color: $primary;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba($primary, 0.45);
+
+  &:hover,
+  &:focus {
+    color: darken($primary, 10%);
+    text-decoration-color: currentColor;
+  }
+}
+
+.post-content a:has(> img:only-child) {
+  text-decoration: none;
+}
