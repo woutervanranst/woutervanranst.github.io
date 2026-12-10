@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 'Emoties voor hokjesdenkers ingenieurs'
+title: 'Emoties voor <s>hokjesdenkers</s> ingenieurs'
 date: 2023-11-22 07:30:00
 permalink: /emoties-voor-hokjesdenkers-ingenieurs/
 subtitle: 'Brené Brown''s Atlas of the Heart: 87 soorten emoties, becijferd door een hokjesdenker.'

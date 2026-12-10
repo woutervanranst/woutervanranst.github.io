@@ -8,6 +8,8 @@ subtitle: 'Ruinous Empathy, Manipulative Insincerity, Obnoxious Aggression of Ra
 
 *Dit artikel verscheen oorspronkelijk in een interne nieuwsbrief.*
 
+![Radical Candor book cover](/assets/posts/boek-review-radical-candor-kim-scott/cover.jpg)
+
 <https://www.amazon.com/Radical-Candor-Revised-Kick-Ass-Humanity-dp-1250235375/dp/1250235375>
 
 Iedereen die al eens feedback heeft moeten geven kent het spanningsveld: je wil een moeilijke boodschap geven en je draait wat rond de pot in de hoop dat de ontvanger 'het wel doorheeft'. Volgens Kim Scott in het boek Radical Candor is dit '**Ruinous Empathy**' en de slechtste manier van al, want niemand heeft er iets aan. "Zachte heelmeesters maken stinkende wonden".
@@ -26,4 +28,4 @@ Het boek is dan ook opgesplitst in twee delen. In het eerste deel bespreekt Scot
 
 Enkele voorbeelden: met vragen als *"Wat zou je graag over vijf jaar willen doen?"* of *"Wat geeft je de meeste energie in je werk?"*, laat je zien dat je niet alleen om de output geeft, maar ook om de mens erachter, terwijl de feedback "*Je presentatie had veel goede punten, maar je herhaalde enkele kernpunten meerdere keren, waardoor de boodschap minder krachtig overkwam."* direct, correct afgeleverd en ook actionable is. Gemakkelijker gezegd dan gedaan evenwel, maar oefening baart kunst. Scott zegt dan ook van feedback niet 'op te sparen' maar zo snel mogelijk te geven. Een beetje zoals releasen naar productie: [*if it hurts, do it more often*](https://martinfowler.com/bliki/FrequencyReducesDifficulty.html).
 
-Ik raad het boek aan voor iedereen die op directe of indirecte wijze leiding (of groei) geeft aan mensen: tech leads, EMs en coaches. De sterke kant van het boek is dat er veel direct toepasbare adviezen in te vinden zijn. Daardoor wordt het concept van Radical Candor heel concreet. Sommige onderwerpen worden soms herhaald, wat voor de ene lezer wat langdradig kan aanvoelen, maar *repetition is king.*
+Ik raad het boek aan voor iedereen die op directe of indirecte wijze leiding (of groei) geeft aan mensen: tech leads en people coaches. De sterke kant van het boek is dat er veel direct toepasbare adviezen in te vinden zijn. Daardoor wordt het concept van Radical Candor heel concreet. Sommige onderwerpen worden soms herhaald, wat voor de ene lezer wat langdradig kan aanvoelen, maar *repetition is king.*

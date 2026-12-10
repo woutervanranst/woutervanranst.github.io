@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- assign is_post = false -%}
 {%- if page.collection == "posts" -%}{%- assign is_post = true -%}{%- endif -%}
-{%- assign og_title = page.seo_title | default: page.title | default: site.title -%}
+{%- assign og_title = page.seo_title | default: page.title | default: site.title | strip_html -%}
 {%- assign og_image = page.background | default: site.cover | absolute_url -%}
 {%- assign author_url = "/about/" | absolute_url %}
 
@@ -35,7 +35,7 @@
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": {{ page.title | jsonify }},
+    "headline": {{ page.seo_title | default: page.title | strip_html | jsonify }},
     "description": {{ page_description | jsonify }},
     "url": {{ page_canonical | jsonify }},
     "mainEntityOfPage": {"@type": "WebPage", "@id": {{ page_canonical | jsonify }}},
