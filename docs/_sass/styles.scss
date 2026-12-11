@@ -44,3 +44,17 @@ header.masthead.masthead-home .overlay {
 .post-content a:has(> img:only-child) {
   text-decoration: none;
 }
+
+.post-content li > p {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.post-content li > p:first-child:not(:only-child) {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.post-content li > p:last-child {
+  margin-bottom: 1.25rem;
+}
