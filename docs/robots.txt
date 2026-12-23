@@ -1,9 +1,0 @@
----
-layout: null
-sitemap: false
----
-User-agent: *
-Allow: /
-
-Sitemap: {{ "/sitemap.xml" | absolute_url }}
-Sitemap: {{ "/Arius7/sitemap.xml" | absolute_url }}

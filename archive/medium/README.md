@@ -1,6 +1,6 @@
 # Medium Archive Notes
 
-This folder contains local archives of Medium posts fetched through `r.jina.ai` plus manifests that map archived Medium URLs back to local `docs/_posts` files.
+This folder contains local archives of Medium posts fetched through `r.jina.ai` plus manifests that map archived Medium URLs back to local `src/content/posts` files.
 
 ## Discovery Sources
 

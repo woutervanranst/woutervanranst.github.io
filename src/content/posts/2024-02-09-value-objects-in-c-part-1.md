@@ -1,0 +1,91 @@
+---
+title: 'Value Objects in C# - Part 1'
+date: 2024-02-09 06:44:00
+permalink: /value-objects-in-c-part-1/
+subtitle: 'Choosing between `class` and `record` for value objects means trading off mutability, equality semantics, inheritance, and copying behavior.'
+topic: net
+---
+
+## Choosing between `class` and `record`
+
+![](/assets/posts/value-objects-in-c-part-1/image-1.png)
+
+### Mutability vs. Immutability
+
+*Mutable* and *immutable* are terms used to describe whether the state of an object can be changed after it is created.
+
+-   **Classes** are typically mutable, meaning their properties or fields can be changed after an instance is created. This is useful for objects whose state is expected to change over time.
+-   **Records** are designed with immutability in mind. By default, records provide a simple syntax to define immutable properties. This encourages safer, thread-safe programming practices by ensuring an object's state cannot be modified once it's been created.
+
+### Value Semantics vs. Reference Semantics
+
+-   **Classes** use reference semantics, meaning that if you have two class instances and you modify one, the other is not affected unless they reference the same object.
+-   **Records** introduce value semantics for equality comparison. Two record instances are considered equal if their values are the same, not based on their memory addresses. This is particularly useful for data-carrying objects where the data identity is more relevant than the object identity.
+
+### Inheritance
+
+-   **Classes** support inheritance, allowing you to create a derived class that inherits properties and methods from a base class. This is key for many object-oriented design patterns.
+-   **Records** also support inheritance, can derive from other record types, and you can override the equality semantics in derived records.
+
+### Duplication
+
+-   **Classes** have the concept of `MemberwiseClone()`. It creates a shallow copy of an object. This means that for each field in the original object, a new object is created with a copy of the field's value. If the field is a value type, a direct copy of the value is performed. For reference types, however, the copy is of the reference itself, not the object it points to, leading to both the original and the cloned object referring to the same instances of those reference types. This is the default behavior, also known as a **shallow copy**. By contrast, a **deep copy**, where new instances are created for all reference types within the object, requires a custom implementation.
+
+```csharp
+public class Person
+{
+    public int Age;
+    public string Name;
+    public IdInfo IdInfo;
+
+    public Person ShallowCopy()
+    {
+       return (Person) this.MemberwiseClone();
+    }
+
+    public Person DeepCopy()
+    {
+       Person other = (Person) this.MemberwiseClone();
+       other.IdInfo = new IdInfo(IdInfo.IdNumber);
+       other.Name = String.Copy(Name);
+       return other;
+    }
+}
+```
+
+-   **Records** introduce a syntax for non-destructive mutation through `with` expressions. This allows you to create a new record instance by copying an existing instance while changing some of the properties in the process. This capability is particularly powerful for creating modified copies of immutable objects without cumbersome copy-and-update code.
+
+```
+var originalRecord = new MyRecord { Property1 = "value1", Property2 = "value2" };
+var modifiedRecord = originalRecord with { Property2 = "new value" };
+```
+
+### Performance Considerations
+
+-   **Classes** and **Records** have different performance characteristics, especially in scenarios involving heavy use of equality checks or copying.
+-   **Records**, with their built-in value-based equality and `with` expressions, introduce overhead not present with simple class references.
+
+### Serialization and Deserialization
+
+-   Both **Classes** and **Records** can be serialized and deserialized, but records offer a more straightforward approach due to their immutability and simple construction syntax, making them ideal for data transfer objects (DTOs) in web services or applications involving data exchange.
+
+### Conclusion
+
+```mermaid
+flowchart TD
+    B[Does the object change state?]
+    B -- Yes --> C[Consider Class]
+    B -- No --> D[Is value equality important?]
+    D -- Yes --> E[Will the object be used in high-performance scenarios?]
+    E -- Yes --> F[Consider Class with Value Equality Implementation]
+    E -- No --> G[Consider Record]
+    D -- No --> H[Is complex behavior or inheritance needed?]
+    H -- Yes --> I[Consider Class]
+    H -- No --> J[Is deconstruction or pattern matching frequently used?]
+    J -- Yes --> K[Consider Record]
+    J -- No --> L[Consider Class or Record based on preference]
+```
+
+**Use Classes** when you need objects with mutable state, complex behavior, or extensive use of object-oriented features like inheritance and polymorphism beyond simple data storage.
+
+**Use Records** for data-centric models where immutability, simple value-based equality, and straightforward data manipulation (e.g., cloning with modifications) are desired. They're especially suitable for functional programming patterns, DTOs, and quickly comparing complex data structures by value.

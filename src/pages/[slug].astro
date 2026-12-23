@@ -1,0 +1,98 @@
+---
+import { render } from 'astro:content';
+import Sheet from '../layouts/Sheet.astro';
+import { topics } from '../lib/site';
+import { getPosts, longDate, minutes, titleHtml, type Post } from '../lib/posts';
+import '../styles/prose.css';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: { slug: post.data.permalink.slice(1, -1) },
+    props: { post, newer: posts[i - 1], older: posts[i + 1] },
+  }));
+}
+interface Props { post: Post; newer?: Post; older?: Post }
+const { post, newer, older } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+
+// A table of contents only where it helps: three to fifteen headings on the highest level that has them
+const depth = [2, 3].find((d) => headings.filter((h) => h.depth === d).length > 2);
+const sections = headings.filter((h) => h.depth === depth);
+const toc = sections.length < 16 ? sections : [];
+---
+<Sheet title={data.title} {post}>
+  <article lang={data.lang}>
+    <h1 set:html={titleHtml(data.title)} />
+    <p class="subtitle">{data.subtitle}</p>
+    <p class="meta" lang="en"><time datetime={data.date.toISOString()}>{longDate(data.date)}</time><span>{minutes(post)} min read</span><a href={`/posts/?topic=${data.topic}`}>{topics[data.topic]}</a></p>
+    <div class:list={['columns', { 'has-toc': toc.length > 0 }]}>
+      <div class="prose"><Content /></div>
+      {toc.length > 0 && <nav class="toc" aria-label="On this page">{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</nav>}
+    </div>
+  </article>
+  <nav class="next" aria-label="More posts">
+    <div>{newer && <a href={newer.data.permalink} rel="next"><small>Newer</small><span lang={newer.data.lang} set:html={titleHtml(newer.data.title)} /></a>}</div>
+    <div>{older && <a href={older.data.permalink} rel="prev"><small>Older</small><span lang={older.data.lang} set:html={titleHtml(older.data.title)} /></a>}</div>
+  </nav>
+</Sheet>
+<script>
+  import { markPath, VERSIONS } from '../lib/mark';
+  const prose = document.querySelector('.prose')!;
+  const marks = document.querySelectorAll('[data-mark] path');
+  const version = document.querySelector('[data-version]')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+  const headings = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+
+  // While you read, the tangle works its way from V.1 to V.674
+  let last = -1;
+  const update = () => {
+    const end = prose.getBoundingClientRect().bottom + scrollY - innerHeight;
+    const t = end <= 0 ? 1 : Math.round(Math.max(0, Math.min(1, scrollY / end)) * 200) / 200;
+    if (t !== last) {
+      last = t;
+      marks.forEach((m) => m.setAttribute('d', markPath(t)));
+      version.textContent = `V.${Math.round(1 + (VERSIONS - 1) * t)}`;
+    }
+    let current = 0;
+    headings.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 140) current = i; });
+    links.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  };
+  let waiting = false;
+  const schedule = () => {
+    if (waiting) return;
+    waiting = true;
+    requestAnimationFrame(() => { waiting = false; update(); });
+  };
+  addEventListener('scroll', schedule, { passive: true });
+  addEventListener('resize', schedule);
+  update();
+
+  // Mermaid is large, so only posts with a diagram load it
+  const diagrams = document.querySelectorAll('code.language-mermaid');
+  if (diagrams.length) {
+    const { default: mermaid } = await import('mermaid');
+    await document.fonts.ready;
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: { fontFamily: getComputedStyle(document.body).fontFamily, fontSize: '16px', primaryColor: '#eff5fb', primaryBorderColor: '#005ab3', primaryTextColor: '#0c1a2b', lineColor: '#005ab3', edgeLabelBackground: '#ffffff' },
+    });
+    for (const [i, code] of [...diagrams].entries()) {
+      try {
+        const { svg } = await mermaid.render(`diagram-${i}`, code.textContent!);
+        const box = document.createElement('div');
+        box.className = 'diagram';
+        box.tabIndex = 0;
+        box.setAttribute('role', 'group');
+        box.setAttribute('aria-label', 'Diagram');
+        box.innerHTML = svg;
+        code.closest('pre')!.replaceWith(box);
+      } catch (error) {
+        console.error('Diagram not drawn, showing its source instead', error);
+      }
+    }
+    schedule();
+  }
+</script>

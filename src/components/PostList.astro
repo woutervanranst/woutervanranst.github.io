@@ -1,0 +1,17 @@
+---
+import { topics } from '../lib/site';
+import { shortDate, titleHtml, type Post } from '../lib/posts';
+interface Props { posts: Post[]; showTopic?: boolean }
+const { posts, showTopic = false } = Astro.props;
+---
+<ul class="list">
+  {posts.map(({ data }) => (
+    <li data-topic={data.topic}>
+      <a href={data.permalink} data-subtitle={showTopic ? undefined : data.subtitle}>
+        <span lang={data.lang} set:html={titleHtml(data.title)} />
+        {showTopic && <small>{topics[data.topic]}</small>}
+        <time datetime={data.date.toISOString()}>{shortDate(data.date)}</time>
+      </a>
+    </li>
+  ))}
+</ul>

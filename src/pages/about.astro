@@ -1,0 +1,27 @@
+---
+import Sheet from '../layouts/Sheet.astro';
+import Elsewhere from '../components/Elsewhere.astro';
+import Mark from '../components/Mark.astro';
+import { site } from '../lib/site';
+import { VERSIONS } from '../lib/mark';
+---
+<Sheet title="About" description="Notes on software architecture, Azure, distributed systems, and .NET.">
+  <h1>About</h1>
+  <div class="intro-text">{site.about.map((p) => <p>{p}</p>)}</div>
+  <Elsewhere />
+  <div class="play">
+    <Mark id="play" />
+    <label for="version"><span>{site.slogan}</span><output for="version" id="number">V.1</output></label>
+    <input type="range" id="version" min="1" max={VERSIONS} value="1" />
+  </div>
+</Sheet>
+<script>
+  import { markPath, VERSIONS } from '../lib/mark';
+  const range = document.getElementById('version') as HTMLInputElement;
+  const update = () => {
+    document.querySelector('#play path')!.setAttribute('d', markPath((+range.value - 1) / (VERSIONS - 1)));
+    document.getElementById('number')!.textContent = `V.${range.value}`;
+  };
+  range.addEventListener('input', update);
+  update();
+</script>
