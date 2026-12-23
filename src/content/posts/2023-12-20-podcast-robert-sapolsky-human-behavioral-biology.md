@@ -3,7 +3,7 @@ title: 'Podcast: Robert Sapolsky - Human Behavioral Biology'
 date: 2023-12-20 07:30:00
 permalink: /podcast-robert-sapolsky-human-behavioral-biology/
 subtitle: 'Waarom doen we wat we doen? Stanford-professor Robert Sapolsky legt het uit via genen, hormonen en omgevingsfactoren.'
-topic: ideas
+topic: science
 lang: nl
 ---
 

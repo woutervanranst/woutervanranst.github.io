@@ -3,7 +3,7 @@ title: 'When You Outsource the Work, You Outsource the Knowledge'
 date: 2026-09-23 09:00:00
 permalink: /when-you-outsource-the-work-you-outsource-the-knowledge/
 subtitle: 'How local cost savings, change requests, and lost expertise can shift the economics and bargaining power of outsourcing.'
-topic: architecture
+topic: people
 ---
 
 I recently read [*Flying Blind: The 737 MAX Tragedy and the Fall of Boeing*](https://www.goodreads.com/book/show/55994102-flying-blind) that details how corporate dysfunction and outsourcing over a long period eventually produced the 737 MAX disaster. It was written in the stars that this was going to happen: in 2001, Boeing engineer L. J. Hart-Smith wrote a paper with a brilliant tongue-in-cheek title: [*Out-Sourced Profits: The Cornerstone of Successful Subcontracting*](https://techrights.org/wp-content/uploads/2022/06/2014130646.pdf). His question was simple: when outsourcing reduces costs, *whose* costs are being reduced, and what happens to the cost of the whole undertaking?

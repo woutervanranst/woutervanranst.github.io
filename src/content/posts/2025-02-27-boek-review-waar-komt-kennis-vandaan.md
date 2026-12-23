@@ -3,7 +3,7 @@ title: 'Boek Review - Waar komt kennis vandaan?'
 date: 2025-02-27 08:00:00
 permalink: /boek-review-waar-komt-kennis-vandaan/
 subtitle: 'David Deutsch over memes, goede verklaringen en de sprong naar universaliteit in The Beginning of Infinity.'
-topic: ideas
+topic: science
 lang: nl
 ---
 

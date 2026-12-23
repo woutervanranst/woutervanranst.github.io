@@ -3,7 +3,7 @@ title: 'Easter Island, David Deutsch vs. Rutger Bregman, and fact-checking Human
 date: 2025-12-04 08:00:00
 permalink: /easter-island-deutsch-vs-bregman-and-fact-checking-humankind/
 subtitle: 'A week after reviewing Humankind, I noticed it contradicts my earlier David Deutsch post on Easter Island. So I checked who got it right, and fact-checked Bregman''s twelve debunkings too.'
-topic: ideas
+topic: science
 ---
 
 A week after posting [my review of Rutger Bregman's *De Meeste Mensen Deugen* (*Humankind*)](/boek-review-de-meeste-mensen-deugen-rutger-bregman/), I realized I now have two posts on this blog that directly contradict each other about the exact same island.

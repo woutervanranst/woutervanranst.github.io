@@ -18,7 +18,7 @@ title: 'My post'                      # <s>…</s> strikes a word through
 subtitle: 'One sentence about it.'
 date: 2026-12-23 12:00:00 +0100       # in the future: it waits for the first build after this date
 permalink: /my-post/                  # never change this once it is published
-topic: net                            # net, architecture, people, projects or ideas
+topic: net                            # one of the topics in src/lib/site.ts
 lang: nl                              # only for a Dutch post
 ---
 ```

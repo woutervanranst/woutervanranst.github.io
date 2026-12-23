@@ -11,12 +11,13 @@ export const site = {
   ],
 };
 
-/** Every post has one of these as its `topic`. */
+/** Every post has one of these as its `topic`: what it is about, not its form. A book review goes where its subject goes. */
 export const topics = {
-  net: '.NET & C#',
-  architecture: 'Architecture & cloud',
-  people: 'People & teams',
-  projects: 'Projects',
-  ideas: 'Books & ideas',
+  net: '.NET & C#', // the language, its libraries, and keeping a solution tidy
+  azure: 'Azure & operations', // hosting, data, logging and performance of what runs
+  architecture: 'Architecture', // styles, quality attributes, technology choices
+  people: 'People & organisations', // leading, coaching, and how work gets organised
+  projects: 'Projects', // things I made
+  science: 'Science & society', // knowledge, behaviour, history, philosophy
 } as const;
 export type Topic = keyof typeof topics;

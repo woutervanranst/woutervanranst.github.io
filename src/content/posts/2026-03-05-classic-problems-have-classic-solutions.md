@@ -3,7 +3,7 @@ title: 'Classic Problems Have Classic Solutions'
 date: 2026-03-05 20:34:52
 permalink: /classic-problems-have-classic-solutions/
 subtitle: 'TRIZ shows that many hard problems reduce to recurring contradictions with recurring solution patterns.'
-topic: ideas
+topic: architecture
 ---
 
 In 2006, sitting in my 2nd Bachelor year civil engineering in the course "Productinnovatie & IndustriEle Marketing", by prof. [Joost Duflou](https://www.kuleuven.be/wieiswie/nl/person/00016263), I encountered an idea that quietly rewired how I think. He drew a simple diagram:

@@ -3,7 +3,7 @@ title: 'The Ackoff Lectures: A Blog Series on Systems Thinking, Management, and 
 date: 2026-02-25 14:18:12
 permalink: /the-ackoff-lectures-a-blog-series-on-systems-thinking-management-and-the-world-were-building/
 subtitle: 'An eight-part introduction to Russell Ackoff''s lectures on the shift from the Machine Age to the Systems Age and what that change demands of management, planning, organisations, and education.'
-topic: ideas
+topic: people
 ---
 
 *This series is based on the Ackoff Tapes - video lectures by Russell L. Ackoff, professor at the Wharton School of the University of Pennsylvania, consultant to over 250 corporations and 50 government agencies, and one of the twentieth century's most consequential thinkers. The tapes were recorded for the Naval Education and Training Organization and cover systems thinking, management philosophy, organisational design, and education. Each post follows the arc of a different tape, but the ideas build on one another. Read them in order.*

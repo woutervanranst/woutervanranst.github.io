@@ -3,7 +3,7 @@ title: 'Boek Review - De Meeste Mensen Deugen (Rutger Bregman)'
 date: 2025-11-27 08:00:00
 permalink: /boek-review-de-meeste-mensen-deugen-rutger-bregman/
 subtitle: 'Twaalf beroemde experimenten en verhalen over de slechtheid van de mens, stuk voor stuk ontkracht door Rutger Bregman.'
-topic: ideas
+topic: science
 lang: nl
 ---
 

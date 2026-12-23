@@ -3,7 +3,7 @@ title: 'The Landscape of Consciousness, plotted in 3D'
 date: 2026-12-09 12:00:00 +0100
 permalink: /the-landscape-of-consciousness/
 subtitle: "Mapping every theory of consciousness from Alex O'Connor's interview with Robert Lawrence Kuhn onto an interactive 3D xkcd-style graph."
-topic: ideas
+topic: science
 ---
 
 I watched Alex O'Connor's interview with Robert Lawrence Kuhn about his *Landscape of Consciousness* taxonomy (roughly 444 theories at the time of recording). Halfway through, I had the impression that all of these theories could sit on one of those classic [xkcd](https://xkcd.com/) quadrant charts, except two dimensions are not quite enough once you get past materialism and idealism.
