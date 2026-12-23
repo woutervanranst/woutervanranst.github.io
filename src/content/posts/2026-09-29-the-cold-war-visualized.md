@@ -3,7 +3,7 @@ title: 'The Cold War, visualized'
 date: 2026-09-29 09:00:00
 permalink: /the-cold-war-visualized/
 subtitle: 'An interactive narrative chart for Odd Arne Westad’s The Cold War: A World History.'
-topic: projects
+topic: science
 ---
 
 I used to think my parents’ generation lived in relative peace and quiet after WWII, compared with what we’re living through now: Ukraine, Gaza, Iran... Sure, there was a bit of fuss with the "commies" and "the bomb", but that turned out fine, right?

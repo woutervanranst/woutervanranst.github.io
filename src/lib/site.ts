@@ -17,7 +17,7 @@ export const topics = {
   azure: 'Azure & operations', // hosting, data, logging and performance of what runs
   architecture: 'Architecture', // styles, quality attributes, technology choices
   people: 'People & organisations', // leading, coaching, and how work gets organised
-  projects: 'Projects', // things I made
+  projects: 'Projects', // the story of building something
   science: 'Science & society', // knowledge, behaviour, history, philosophy
 } as const;
 export type Topic = keyof typeof topics;
