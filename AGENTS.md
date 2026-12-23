@@ -1,6 +1,15 @@
 # Notes for agents
 
-How to run the site and add a post is in [README.md](README.md). This file explains how to choose a post's `topic`.
+How to run the site and add a post is in [README.md](README.md). This file explains how to edit a post's text and how to choose its `topic`.
+
+## Writing
+
+Before you show a new or rewritten post, always do two passes over the text, in this order:
+
+1. The [humanizer](.agents/skills/humanizer/SKILL.md) skill.
+2. Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Read the live page: it changes, and the skill is based on an older version. Remove the signs you find, but skip what only applies to Wikipedia articles.
+
+Leave quotes as they are.
 
 ## Topics
 
