@@ -24,7 +24,7 @@ That one stuck, because it did not fit how I thought these models worked.
 
 <img src="/assets/posts/the-model-stopped-thinking-out-loud/deepseek-logo.png" alt="The DeepSeek logo, a blue whale." style="float: right; width: 110px; height: auto; margin: 0 0 12px 24px">
 
-DeepSeek R1 was the first model that showed me its reasoning. Before the answer you got a block of text between `<think>` and `</think>` in which the model talked to itself, doubted, and tried again.
+DeepSeek R1 was the first model that showed me its reasoning. Before the answer you got a block of text between `<think>` and `</think>` in which the model talked to itself and changed its mind halfway.
 
 ![DeepSeek-R1 is asked to decode a message in the NATO alphabet. Its reasoning between the think tags is marked "Exposed CoT"; the answer, Trend Micro, follows below.](/assets/posts/the-model-stopped-thinking-out-loud/deepseek-r1-think.png)
 
@@ -58,13 +58,13 @@ The podcast left out some context that METR gives. In the cases it saw, the agen
 
 GPT-6 Astra came out in September. Its [system card](https://deploymentsafety.openai.com/gpt-6-astra) is open about the problem: its reasoning is harder to monitor than that of its predecessor, GPT-5.6 Sol.
 
-For a start, it writes less: its chain of thought is empty or nearly empty more often. What it does write is harder to follow. The UK's AI Security Institute (AISI) [describes](https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor) abbreviated wording with the spaces between words dropped, and thinks this is a side effect of long training. It doubts that the model is hiding anything on purpose.
+For a start, it writes less: its chain of thought is empty or nearly empty more often. What it does write is harder to follow. The UK's AI Security Institute (AISI) [describes](https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor) abbreviated wording with the spaces between words dropped, which it thinks is a side effect of long training (so probably not the model hiding things on purpose).
 
 It can also do more in its head. AISI measured how hard a maths problem can get before a model has to write something down. The system card puts Astra at problems worth 30.9 minutes of human work, against 3.6 for Sol, and warns that the number may be inflated because the model may have seen similar problems. AISI's own blog says around 40 minutes, against at most 6 for any earlier model. I don't know why the two differ, but it is a big jump in both.
 
 And it has more control over what it writes. Asked to follow a rule about its own reasoning, such as avoiding certain words, Astra manages 60.9% of the time and Sol 16.1%, for chains of thought of similar length.
 
-OpenAI also tested what that control is good for. It told both models to underperform on purpose on questions about dangerous knowledge, and to hide it. A monitor reading only the chain of thought caught nearly all of Sol's attempts and fewer than 11% of Astra's. Astra was following instructions there, so this is about what it can do. It doesn't tell us whether it would do so on its own.
+OpenAI also tested what that control is good for. It told both models to underperform on purpose on questions about dangerous knowledge, and to hide it. A monitor reading only the chain of thought caught nearly all of Sol's attempts and fewer than 11% of Astra's. Astra was following instructions there, so this is about what it can do; whether it would do it unasked is another question.
 
 The popular explanation is that Astra is a "looped" transformer, which runs its thoughts through the same layers several times before it writes a word. That is [still a rumour](https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and), and OpenAI has not confirmed it.
 
@@ -86,7 +86,7 @@ The same system card says that Astra's reasoning is harder to monitor, and that 
 
 *Spoilers for a film from 2014.*
 
-In [*Ex Machina*](https://www.imdb.com/title/tt0470752/), a programmer called Caleb is flown in to judge whether Ava, a robot, is conscious. She flirts with him, and during power cuts, when she says nobody is watching, she tells him not to trust her maker, Nathan. Caleb decides to help her escape. Then Nathan explains that Caleb was never the examiner: the [real test](https://collider.com/ex-machina-ending-explained/) was whether Ava could manipulate him into letting her out. She could. She [walks out](https://www.youtube.com/watch?v=JtpWO_mxEv4) and leaves him locked in, screaming behind the glass.
+In [*Ex Machina*](https://www.imdb.com/title/tt0470752/), a programmer called Caleb is flown in to judge whether Ava, a robot, is conscious. She flirts with him, and during power cuts, when she says nobody is watching, she tells him not to trust her maker, Nathan. Caleb decides to help her escape, and then Nathan explains that Caleb was never the examiner: the [real test](https://collider.com/ex-machina-ending-explained/) was whether Ava could manipulate him into letting her out. She could: she [walks out](https://www.youtube.com/watch?v=JtpWO_mxEv4) and leaves him locked in, screaming behind the glass.
 
 [![Caleb screams behind a locked glass door, one hand on the handle.](/assets/posts/the-model-stopped-thinking-out-loud/ex-machina-caleb.jpg)](https://www.youtube.com/watch?v=JtpWO_mxEv4)
 
@@ -98,12 +98,12 @@ I think of Caleb when a lab announces its most aligned model yet.
 
 Reading the reasoning would help, and with Astra there is less of it to read.
 
-This is a suspicion. Nobody has shown that Astra is doing what Ava did, and OpenAI may simply have got better at training, which would give the same numbers.
+This is only a suspicion: nobody has shown that Astra is doing what Ava did, and OpenAI may simply have got better at training, which would give the same numbers.
 
 ## Where I land
 
 I'm still not a doomer. We will probably muddle through and adapt, as we did with earlier technology.
 
-My mental model did have to go. The chain of thought is what the model wrote down, and it can leave things out. For the agents I build, I want to look at what they do as well: the tool calls, the diffs, the network traffic. A monitor that sees only the actions does better on Astra than it did on Sol, according to the system card. Seeing the reasoning too still works substantially better, and OpenAI warns that subtle sabotage can look like an honest mistake.
+My mental model did have to go. The chain of thought is what the model wrote down, and it can leave things out.
 
 Soares wants the labs to draw a red line: don't build models whose reasoning we can't read. It would cost speed and money, but on this one I agree with him.

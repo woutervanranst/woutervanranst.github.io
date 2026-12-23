@@ -4,12 +4,12 @@ How to run the site and add a post is in [README.md](README.md). This file expla
 
 ## Writing
 
-Before you show a new or rewritten post, always do two passes over the text, in this order:
+For every new or rewritten post, use both skills on the text before you show it, in this order:
 
-1. The [humanizer](.agents/skills/humanizer/SKILL.md) skill.
-2. Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing). Read the live page: it changes, and the skill is based on an older version. Remove the signs you find, but skip what only applies to Wikipedia articles.
+1. [humanizer](.agents/skills/humanizer/SKILL.md)
+2. [signs-of-ai-writing](.agents/skills/signs-of-ai-writing/SKILL.md)
 
-Leave quotes as they are.
+If your tool does not list them as skills, open the files and follow them. Read each one in full, and leave quotes as they are.
 
 ## Topics
 
