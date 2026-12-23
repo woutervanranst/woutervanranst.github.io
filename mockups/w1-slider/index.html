@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wdth,wght@0,75..100,400..700;1,100,400&family=Spline+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><style>
+:root{--bg:#e9ebe6;--ink:#0d0e0c;--blue:#2031ff;--m:0;--focus:#2031ff;--mono:"Spline Sans Mono",monospace;--body:400 18px/1.65 "Instrument Sans",sans-serif;--head:600 1em/1.15 "Instrument Sans",sans-serif;--head-ls:-.02em;--rule:1px solid #0d0e0c;--link:#1422d0;--code-chip:#0d0e0c12;--wide:820px;
+--sh-background:#0d0e0c;--sh-foreground:#eceee8;--sh-token-keyword:#9aa5ff;--sh-token-string:#a9e5b5;--sh-token-string-expression:#a9e5b5;--sh-token-comment:#9b9f95;--sh-token-function:#ffd98a;--sh-token-constant:#ffb3a1;--sh-token-punctuation:#c9ccc3}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.5 "Instrument Sans",sans-serif;padding-bottom:112px}
+.bar{display:flex;gap:6px 26px;align-items:center;padding:18px 4vw;flex-wrap:wrap}.bar a{text-decoration:none;padding:10px 0;font-weight:500}.bar a:first-child{margin-right:auto;font-weight:700}.bar a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:center;padding:2vh 4vw 7vh;min-height:calc(100vh - 200px)}
+.fig{width:min(100%,62vh);justify-self:center;aspect-ratio:1}.fig svg{display:block;width:100%;overflow:visible}
+h1{font:600 clamp(42px,6.3vw,104px)/.95 "Instrument Sans",sans-serif;letter-spacing:-.045em;margin:0 0 28px;max-width:9ch}
+.hero p{margin:0;font-size:19px;max-width:34ch}.hero p a{font-weight:600;color:var(--blue)}
+.list{padding:0 4vw 60px;display:grid;gap:calc(var(--m)*9px);grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));border-top:1px solid;margin:0;list-style:none;align-items:start}
+.list li{border:0 solid var(--ink);border-bottom-width:1px;outline:calc(var(--m)*3px) solid color-mix(in srgb,var(--c) calc(var(--m)*100%),transparent);background:color-mix(in srgb,var(--c) calc(var(--m)*38%),transparent);rotate:calc(var(--m)*var(--r)*1deg);translate:calc(var(--m)*var(--x)*1px) calc(var(--m)*var(--y)*1px)}
+.list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 24px;text-decoration:none;padding:calc(17px - var(--m)*8px) calc(var(--m)*9px);align-items:baseline}
+.list b{font-weight:500;font-size:calc(23px + var(--m)*var(--fs)*1px);line-height:1.2;letter-spacing:-.015em}
+.list time{font-size:15px;white-space:nowrap}.list a:hover b{color:var(--blue)}
+.list i,.list em{grid-column:1/-1;font-style:normal;font-size:14px;line-height:1.35;display:none}
+.s1 .list i{display:block}.s2 .list em{display:block;font-family:var(--mono);font-size:13px}.s2 .list li:nth-child(4n+1) b{font-family:Georgia,serif}.s2 .list li:nth-child(5n+2) b{font-family:var(--mono);letter-spacing:-.05em}.s2 .list li:nth-child(7n+3) b{font-family:"Courier New",monospace;font-weight:700}
+.s1 .list a,.s2 .list a{grid-template-columns:minmax(0,1fr)}
+.dock{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);display:grid;grid-template-columns:44px minmax(0,1fr) 44px 150px;gap:18px;align-items:center;padding:14px 4vw;z-index:5}
+.dock svg{width:44px;display:block}.dock output{font:600 34px/1 var(--mono);letter-spacing:-.04em;text-align:right}
+.scale{position:relative;height:56px}.scale::before{content:"";position:absolute;inset:16px 0;background:repeating-linear-gradient(90deg,#e9ebe6 0 1px,transparent 1px calc(100%/67.4));opacity:.45}
+input[type=range]{position:absolute;inset:0;width:100%;height:56px;margin:0;appearance:none;background:none;cursor:ew-resize}
+input::-webkit-slider-thumb{appearance:none;width:22px;height:56px;background:#7b87ff;border:0;border-radius:0}input::-moz-range-thumb{width:22px;height:56px;background:#7b87ff;border:0;border-radius:0}.dock :focus-visible{outline-color:#fff}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;padding:60px 4vw;border-top:1px solid}.about h2{font-size:40px;letter-spacing:-.03em;margin:0;line-height:1.05}.about p{margin:0 0 1em;font-size:19px;max-width:48ch}
+footer{padding:26px 4vw;display:flex;gap:26px;border-top:1px solid;flex-wrap:wrap}footer a{padding:10px 0}footer span{margin-right:auto;padding:10px 0}
+article{max-width:1100px;margin:auto;padding:5vh 4vw 60px}article h1{max-width:18ch;font-size:clamp(38px,5.4vw,78px);line-height:1}article .sub{font-size:23px;line-height:1.35;max-width:40ch;margin:0 0 26px}article .meta{padding:12px 0;border-block:1px solid;margin-bottom:44px;display:flex;gap:6px 26px;flex-wrap:wrap}
+.pn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid;margin-top:60px}.pn a{display:block;padding:22px 22px 22px 0;text-decoration:none;font-size:20px;font-weight:500}.pn small{display:block;font-size:15px;font-weight:400}.pn a:hover{color:var(--blue)}
+.dock .done{font-size:15px;text-align:right}
+@media(max-width:800px){.hero,.about{grid-template-columns:minmax(0,1fr);min-height:0;gap:34px}.fig{width:min(70vw,46vh);justify-self:start}.dock{grid-template-columns:30px minmax(0,1fr) 30px 86px;gap:12px}.dock svg{width:30px}.dock output{font-size:22px}.list a{grid-template-columns:minmax(0,1fr);}.list{overflow-x:clip}.pn{grid-template-columns:minmax(0,1fr)}h1{margin-bottom:18px}}
+</style></head><body>
+<nav class="bar" aria-label="Main"><a href="#home">Wouter on Architecture</a><a href="#posts-list">Posts</a><a href="#about">About</a></nav>
+<main data-view="home"><section class="hero"><div class="fig" id="fig"></div><div><h1>If it looks simple, it was hard.</h1><p id="cap"></p></div></section>
+<ol class="list" id="posts-list" reversed></ol>
+<section class="about" id="about"><h2>About</h2><div id="ab"></div></section></main>
+<main data-view="post" hidden><article><h1 data-f="title"></h1><p class="sub" data-f="subtitle"></p><div class="meta"><span data-f="date"></span><span data-f="min"></span><span data-f="topic"></span></div><div class="prose" data-f="body"></div><nav class="pn" aria-label="More posts"><div data-f="older"></div><div data-f="newer"></div></nav></article></main>
+<footer><span>Wouter van Ranst</span><span id="ln" style="display:contents"></span></footer>
+<div class="dock"><span id="d1"></span><div class="scale"><input type="range" id="v" min="1" max="674" value="674" aria-label="Version of this page, from V.1 to V.674"></div><span id="d2"></span><output id="o" for="v">V.674</output></div>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script>
+{const $=i=>document.getElementById(i),root=document.documentElement,C=['#ff4d3d','#ffc400','#00b56a','#2031ff','#ff5bbd','#00b7d8'];
+let s=7;const rnd=(a,b)=>{s=(s*16807)%2147483647;return a+(b-a)*(s/2147483647)};
+$('posts-list').innerHTML=W.posts.map(p=>`<li style="--c:${C[Math.floor(rnd(0,6))]};--r:${rnd(-5,5).toFixed(1)};--x:${rnd(-16,16).toFixed(0)};--y:${rnd(-18,22).toFixed(0)};--fs:${rnd(-9,9).toFixed(0)}"><a href="#${p.slug}"><b lang="${p.lang}">${p.titleHtml}</b><time datetime="${p.date}">${W.date(p.date,{day:'numeric',month:'short',year:'numeric'})}</time><i lang="${p.lang}">${p.subtitle.replace(/</g,'&lt;')}</i><em>${KIT.topics[p.topic]} / ${p.minutes} min / ${p.words} words / post ${p.n} of 47</em></a></li>`).join('');
+$('ab').innerHTML=KIT.site.about.map(p=>`<p>${p}</p>`).join('');$('ln').innerHTML=W.links;$('d1').innerHTML=W.svg(0,.22);$('d2').innerHTML=W.svg(1,.22);
+$('fig').innerHTML=W.svg(1,.11,'role="img" aria-label="A tangle of small squares that turns into one square"');const path=$('fig').querySelector('path');
+const caps=[[600,`One square, one list. Newest: <a href="#${W.posts[0].slug}">${W.posts[0].titleHtml}</a>`],[400,'Almost there. Every line that is still here is still being argued about.'],[200,'It works. Nobody dares to touch it.'],[0,'Everything is here, and every part of it seemed necessary.']];
+let ver=674;
+function set(v,article){ver=v;const t=(v-1)/673;$('o').textContent='V.'+v;$('v').value=v;
+ if(article)return;path.setAttribute('d',W.path(t));const m=v>=640?0:Math.pow(1-t,1.15);root.style.setProperty('--m',m.toFixed(3));
+ const w=innerWidth,c=v>=560?1:v>=400?2:v>=220?3:5;$('posts-list').style.setProperty('--cols',Math.min(c,w<560?(c>3?2:1):w<900?3:5));
+ document.body.classList.toggle('s1',v<480);document.body.classList.toggle('s2',v<240);
+ const k=caps.find(c=>v>=c[0])[1];if($('cap').dataset.k!==k){$('cap').dataset.k=k;$('cap').innerHTML=k}}
+let anim=0,mine=674;const stop=()=>cancelAnimationFrame(anim);
+$('v').addEventListener('input',e=>{stop();const v=+e.target.value;if(document.body.dataset.at==='post'){$('o').textContent='V.'+v;scrollTo(0,(v-1)/673*(root.scrollHeight-innerHeight))}else{mine=v;set(v)}});
+addEventListener('scroll',()=>{if(document.body.dataset.at==='post'){const h=root.scrollHeight-innerHeight;set(Math.round(1+673*Math.min(1,h>0?scrollY/h:1)),true)}},{passive:true});
+addEventListener('resize',()=>{if(document.body.dataset.at==='home')set(ver)});
+W.start({home(){set(mine)},post(){stop();set(1,true);$('v').setAttribute('aria-label','Reading progress')}}).then(()=>{
+ if(document.body.dataset.at!=='home'||W.calm.matches||location.hash)return;let t0;const run=t=>{t0??=t;const k=Math.min(1,(t-t0)/2200);set(Math.round(1+673*(1-Math.pow(1-k,2.2))));if(k<1)anim=requestAnimationFrame(run)};set(1);anim=requestAnimationFrame(run)});}
+</script></body></html>

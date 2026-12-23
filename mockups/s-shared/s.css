@@ -1,0 +1,16 @@
+/* Base for the ten calm mockups: one typeface, one column, few lines. Pages set the variables. */
+:root{--bg:#fff;--ink:#161616;--dim:#5f5f5f;--line:#dedede;--font:system-ui;--focus:var(--ink);--mono:"DM Mono",ui-monospace,monospace;--w:660px;--pad:max(24px,6vw);
+--body:400 18px/1.7 var(--font);--head:600 1em/1.25 var(--font);--h2:1.35em;--rule:1px solid var(--line);--measure:100%;--wide:100%;--link:var(--ink);--code-chip:color-mix(in srgb,var(--ink) 7%,transparent);
+--sh-background:color-mix(in srgb,var(--ink) 5%,var(--bg));--sh-foreground:var(--ink);--sh-token-keyword:var(--ink);--sh-token-string:var(--dim);--sh-token-string-expression:var(--dim);--sh-token-comment:var(--dim);--sh-token-function:var(--ink);--sh-token-constant:var(--ink);--sh-token-punctuation:var(--dim)}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--font)}
+h1,h2,h3,p,ul,ol{margin:0}h1,aside p{text-wrap:balance}ul,ol{padding:0;list-style:none}.prose ul{list-style:disc}.prose ol{list-style:decimal}.prose ul,.prose ol{padding-left:1.3em;margin-bottom:1.15em}
+svg{display:block;overflow:visible}a{text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.dim,time{color:var(--dim)}.pair{display:flex;gap:22px;align-items:end}.pair svg{width:52px}
+.about p{max-width:56ch;margin-bottom:.8em}
+.links{display:flex;gap:24px}.links a{padding:10px 0;color:var(--dim)}
+.li a{display:flex;justify-content:space-between;gap:28px;padding:11px 0;align-items:baseline}.li time{flex:none;white-space:nowrap;font-size:.88em}
+details.more>summary{cursor:pointer;padding:12px 0;color:var(--dim);list-style:none}details.more>summary::-webkit-details-marker{display:none}details.more>summary:hover{color:var(--ink)}details.more[open]>summary{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px var(--pad)}.top a{display:flex;align-items:center;gap:12px;padding:8px 0}.top svg{width:20px}
+[data-view=post] article{max-width:var(--w);margin:0 auto;padding:7vh 24px 9vh}article h1{font:600 clamp(30px,3.6vw,42px)/1.15 var(--font);letter-spacing:-.02em;text-wrap:balance}.sub{color:var(--dim);font-size:20px;line-height:1.45;margin-top:14px}.meta{display:flex;gap:4px 20px;flex-wrap:wrap;color:var(--dim);font-size:16px;margin:18px 0 52px}
+.pn{max-width:var(--w);margin:0 auto;padding:0 24px 12vh;display:grid;grid-template-columns:1fr 1fr;gap:32px}.pn a{display:block;padding:14px 0}.pn small{display:block;color:var(--dim);font-size:15px}.pn div+div{text-align:right}
+@media(max-width:560px){.li a{gap:18px}.pn{gap:20px}[data-view=post] article{padding-top:3vh}}

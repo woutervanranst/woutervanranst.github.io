@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{--font:"Instrument Sans",sans-serif;--w:680px;--ink:#14261c;--dim:#566159;--line:#dfe4e0}
+.c{max-width:900px;margin:auto;padding:15vh 24px 9vh}.big{font-size:clamp(25px,3.1vw,37px);line-height:1.42;letter-spacing:-.018em}.big+.big{margin-top:.9em}.big svg{display:inline-block;width:.72em;height:.72em;vertical-align:-.04em;margin:0 .12em}
+.big button{font:inherit;letter-spacing:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;display:inline}.big button:hover,.big button[aria-pressed=true]{text-decoration-thickness:3px}
+.nb{white-space:nowrap}#l{margin:8vh 0;max-width:680px;min-height:300px}#l h2{font-size:17px;font-weight:600;margin-bottom:8px}
+</style></head><body>
+<main data-view="home"><div class="c" id="about"><h1 class="big" style="font-weight:400" id="s"></h1><p class="big" id="q"></p><div id="l" aria-live="polite"></div><div id="k"></div></div></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+S.put('s',`If it looks ${W.svg(1,.5)} simple, it was ${W.svg(0,.42)} hard.`);
+const B=(t,l,e='')=>`<span class="nb"><button type="button" data-t="${t}" aria-pressed="false">${l}</button>${e}</span>`;
+S.put('q',`I’m Wouter van Ranst, and this is where I publish notes and essays on ${B('net','.NET and C#',',')} ${B('architecture','architecture and cloud',',')} ${B('people','people and teams',',')} ${B('projects','my projects',',')} and ${B('ideas','books and ideas','.')} Here are the ${B('new','newest',',')} or ${B('all','all of them','.')}`);
+const show=t=>{document.querySelectorAll('#q button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));const l=t==='all'?P:t==='new'?P.slice(0,6):P.filter(p=>p.topic===t);S.put('l',`<h2>${t==='all'?'All posts':t==='new'?'Newest':KIT.topics[t]}</h2><ul class="li">${S.li(l)}</ul>`)};
+$('q').onclick=e=>e.target.dataset.t&&show(e.target.dataset.t);show('new');S.put('k',S.links());S.post();W.start();}
+</script></body></html>

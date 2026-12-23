@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{--font:"IBM Plex Sans",sans-serif;--ink:#1531c4;--dim:#5264b5;--line:#d5dbf5;--w:680px}
+.c{max-width:680px;margin:auto;padding:13vh 24px 9vh}.c h1{font-size:21px;font-weight:500;margin-bottom:26px}label{display:block;margin-bottom:10px;color:var(--dim)}input{width:100%;font:400 26px/1.3 var(--font);color:var(--ink);background:none;border:2px solid;border-radius:0;padding:19px 20px;appearance:none}@media(max-width:560px){input{font-size:20px;padding:17px 16px}}input:focus-visible{outline:2px solid;outline-offset:3px}input::placeholder{color:var(--dim)}
+#n{color:var(--dim);margin:26px 0 8px;display:flex;justify-content:space-between;align-items:center}#n button{background:none;border:0;padding:10px 0;text-decoration:underline;text-underline-offset:.2em}#l{min-height:46vh}#l svg{width:96px;margin:40px 0 22px}.about{margin-top:9vh}
+</style></head><body>
+<main data-view="home"><div class="c"><h1>If it looks simple, it was hard.</h1><label for="s">Search 47 posts</label><input id="s" type="search" autocomplete="off" placeholder="records, coaching, Prolog…"><div id="n" aria-live="polite"></div><div id="l"></div><div class="about" id="about"></div><div id="k"></div></div></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+let all=false;const low=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const hay=new Map(P.map(p=>[p,low([p.title,p.subtitle,KIT.topics[p.topic],p.slug].join(' '))]));
+const draw=()=>{const q=low($('s').value).split(/\s+/).filter(Boolean),l=q.length?P.filter(p=>q.every(w=>hay.get(p).includes(w))):all?P:P.slice(0,7);
+S.put('n',q.length?`<span>${l.length} of 47</span>`:`<span>${all?'All posts':'Newest'}</span><button type="button">${all?'Show fewer':'Show all'}</button>`);const b=$('n').querySelector('button');if(b)b.onclick=()=>{all=!all;draw();$('n').querySelector('button').focus()};
+S.put('l',l.length?`<ul class="li">${S.li(l,S.my)}</ul>`:W.svg(0,.12)+'<p>Nothing found. Try one word less.</p>')};
+$('s').oninput=draw;$('s').onkeydown=e=>{const a=e.key==='Enter'&&$('s').value.trim()&&$('l').querySelector('a');if(a)location.hash=a.hash};draw();S.put('about',S.about());S.put('k',S.links());S.post();W.start();}
+</script></body></html>

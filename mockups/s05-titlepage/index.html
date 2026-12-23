@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{--font:"EB Garamond",serif;--ink:#2b1a1f;--dim:#75636a;--line:#e6dfe1;--w:640px;--body:400 20.5px/1.6 var(--font);--h2:1.3em}
+body{font-size:19px}.c{max-width:640px;margin:auto;padding:0 24px 12vh}.t{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}.t svg{width:112px}.t h1{font-weight:400;font-size:clamp(36px,4.4vw,52px);line-height:1.1;letter-spacing:-.01em}.t p{font-style:italic;font-size:23px}
+h2.ch{font-weight:400;font-style:italic;font-size:25px;text-align:center;margin:8vh 0 14px}.toc a{display:flex;align-items:baseline;gap:8px;padding:8px 0}.toc a::before{content:"";order:1;flex:1 1 20px;min-width:20px;border-bottom:1px dotted var(--dim);translate:0 -4px}.toc a>span{max-width:78%}.toc time{order:2;font-size:1em}
+.end{text-align:center;margin-top:13vh;display:grid;justify-items:center;gap:26px}.end svg{width:112px}article{text-align:left}article h1{font-weight:400;text-align:center}.sub{text-align:center;font-style:italic;font-size:22px}.meta{justify-content:center}
+</style></head><body>
+<main data-view="home"><div class="c"><header class="t"><h1>Wouter on Architecture</h1><div id="a1"></div><p>If it looks simple, it was hard.</p></header><nav class="toc" id="l" aria-label="Contents"></nav><div class="end"><div id="a0"></div><div class="about" id="about"></div><div id="k"></div></div></div></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+S.put('a1',W.svg(1,.07));S.put('a0',W.svg(0,.07));S.put('l',Object.entries(KIT.topics).map(([t,l])=>`<h2 class="ch">${l}</h2><ul>${S.li(P.filter(p=>p.topic===t),S.my)}</ul>`).join(''));S.put('about',S.about());S.put('k',S.links());S.post();W.start();}
+</script></body></html>

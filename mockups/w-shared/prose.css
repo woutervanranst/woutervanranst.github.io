@@ -1,0 +1,27 @@
+/* Article typography shared by the five slogan mockups; each page sets the variables. */
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--focus,currentColor);outline-offset:3px}
+.prose{font:var(--body,400 18px/1.65 system-ui);overflow-wrap:break-word}
+.prose>*{max-width:var(--measure,68ch);margin:0 0 1.15em}
+.prose>.code,.prose>.table,.prose>.diagram,.prose>.mermaid-src{max-width:var(--wide,68ch)}
+.prose h2,.prose h3,.prose h4{font:var(--head,700 1em/1.15 system-ui);margin:2.2em 0 .6em;letter-spacing:var(--head-ls,0)}
+.prose h2{font-size:var(--h2,1.7em)}.prose h3{font-size:1.28em}.prose h4{font-size:1.06em}
+.prose a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;color:var(--link,inherit)}.prose a:hover{text-decoration-thickness:3px}
+.prose li{margin:.35em 0}.prose ul,.prose ol{padding-left:1.4em}
+.prose hr{border:0;border-top:var(--rule,1px solid);margin:2.6em 0}
+.prose blockquote{margin:1.8em 0;padding:0;font-size:1.35em;line-height:1.35}.prose blockquote p{margin:0 0 .5em}
+.prose code{font-family:var(--mono,ui-monospace,monospace);font-size:.86em;background:var(--code-chip,#8882);padding:.1em .3em}
+.prose .code{overflow-x:auto;background:var(--sh-background);margin:1.6em 0}.prose .code pre{margin:0;padding:20px 22px;font:14.5px/1.6 var(--mono,ui-monospace,monospace);width:max-content;min-width:100%}
+.prose .code code{background:none;padding:0;font-size:1em}
+.prose .mermaid-src{overflow:auto;padding:20px;background:var(--sh-background);color:var(--sh-foreground);font:14px/1.5 var(--mono,monospace);max-height:300px}.prose .mermaid-src code{background:none}
+.prose .diagram{background:#fff;color:#111;padding:20px;overflow-x:auto}.prose .diagram svg{display:block;margin:auto;max-width:100%;height:auto}
+.prose .table{overflow-x:auto;margin:1.6em 0}.prose table{border-collapse:collapse;font-size:.86em;line-height:1.45;min-width:min(100%,600px);width:100%}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:.7em 1em .7em 0;border-bottom:var(--rule,1px solid)}.prose th{font-weight:700}.prose td code{white-space:nowrap}
+.prose p>img:only-child{display:block;max-height:70vh;width:auto}
+.prose .video{display:block;padding:22px;border:var(--rule,1px solid);text-decoration:none}.prose .video span{display:block;font-size:.82em}.prose .video strong{font-size:1.15em}
+.prose .embed{padding:40px 20px;border:1px dashed;text-align:center;font-size:.9em}
+@media(max-width:640px){.prose .code pre{font-size:13.5px;padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

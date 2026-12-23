@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{--font:"Host Grotesk",sans-serif;--bg:#fafaf4;--ink:#1a1a1e;--dim:#65655e;--line:#e0dfd6;--focus:#d63c00;--w:700px;--link:#b83300}
+.top{border-bottom:1px solid var(--line);padding-block:14px}.top svg{color:#fa500f}.h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;padding:11vh var(--pad) 7vh}.h h1{font-size:clamp(30px,3.6vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.1}.h .pair svg:last-child{color:#fa500f}
+#reg{width:100%;border-collapse:collapse}@scope (#reg){th{text-align:left;font-weight:400;padding:0}th button{background:none;border:0;padding:12px 0;color:var(--dim);font-size:16px}th button:hover,th[aria-sort] button{color:var(--ink)}th[aria-sort=ascending] button::after{content:" ↑"}th[aria-sort=descending] button::after{content:" ↓"}
+tr{border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:var(--pad);width:calc(var(--pad) + 150px)}th:last-child,td:last-child{padding-right:var(--pad);text-align:right;width:calc(var(--pad) + 90px)}td{color:var(--dim);vertical-align:baseline}td a{display:block;color:var(--ink);padding:13px 24px 13px 0;font-size:18px}tbody tr:hover{background:#f2f1e8}.th{width:230px}}
+.b{padding:9vh var(--pad)}
+.frame{display:grid;grid-template-columns:230px minmax(0,1fr);gap:6vw;padding:0 var(--pad)}.facts{margin:calc(7vh + 6px) 0 0}.facts div{border-bottom:1px solid var(--line);padding:11px 0}.facts dt{color:var(--dim);font-size:15px}.facts dd{margin:0}.frame article{margin:0;padding-inline:0}.frame .meta{visibility:hidden;margin:0 0 26px;height:10px}.frame .pn{margin:0;padding-inline:0}
+@media(max-width:860px){.frame{grid-template-columns:minmax(0,1fr);gap:0;padding:0 24px}.facts{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}.facts div{border:0;padding:0}}
+@scope (#reg){@media(max-width:760px){.th,td:last-child,th:last-child{display:none}th:first-child,td:first-child{width:calc(var(--pad) + 88px);font-size:15px}td a{padding-right:20px;font-size:17px}}}
+@media(max-width:760px){.h{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<main data-view="home"><div id="tp"></div><div class="h"><h1>If it looks simple, it was hard.</h1><div id="fig"></div></div><table id="reg"><thead><tr><th aria-sort="descending"><button data-k="date">Date</button></th><th><button data-k="title">Title</button></th><th class="th"><button data-k="topic">Theme</button></th><th><button data-k="minutes">Minutes</button></th></tr></thead><tbody id="tb"></tbody></table><div class="b"><div class="about" id="about"></div><div id="k"></div></div></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+S.put('tp',S.top());S.put('fig',S.pair());S.put('about',S.about());S.put('k',S.links());let key='date',dir=-1;
+const draw=()=>{const v=p=>key==='topic'?KIT.topics[p.topic]:p[key];S.put('tb',[...P].sort((a,b)=>dir*(typeof v(a)==='number'?v(a)-v(b):v(a).localeCompare(v(b)))||b.n-a.n).map(p=>`<tr><td>${S.my(p.date)}</td><td><a href="#${p.slug}">${S.t(p)}</a></td><td class="th">${KIT.topics[p.topic]}</td><td>${p.minutes}</td></tr>`).join(''));
+document.querySelectorAll('#reg th').forEach(h=>h.firstChild.dataset.k===key?h.setAttribute('aria-sort',dir>0?'ascending':'descending'):h.removeAttribute('aria-sort'))};
+document.querySelectorAll('#reg th button').forEach(b=>b.onclick=()=>{dir=b.dataset.k===key?-dir:b.dataset.k==='date'||b.dataset.k==='minutes'?-1:1;key=b.dataset.k;draw()});draw();S.post({aside:'<dl class="facts"><div><dt>Date</dt><dd data-f="date"></dd></div><div><dt>Theme</dt><dd data-f="topic"></dd></div><div><dt>Reading time</dt><dd data-f="min"></dd></div></dl>'});W.start();}
+</script></body></html>

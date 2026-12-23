@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Hanken+Grotesk:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+a{color:inherit}button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+svg{display:block}s{text-decoration-thickness:.055em}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:2px}
+#title:focus,[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:8px;top:-80px;z-index:99;background:var(--ink);color:var(--paper);padding:12px 18px}.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prose{font-size:var(--fs,18px);line-height:1.62;overflow-wrap:break-word;hanging-punctuation:first}
+.prose>*{max-width:var(--measure,35em);margin-block:0 1.15em}
+.prose>*:last-child{margin-bottom:0}
+.prose h2,.prose h3,.prose h4{font-family:var(--display,var(--sans));font-weight:var(--dw,600);line-height:1.12;letter-spacing:-.025em;text-wrap:balance;scroll-margin-top:var(--off,80px)}
+.prose h2{font-size:1.85em;margin-block:1.9em .6em}.prose h3{font-size:1.4em;margin-block:1.7em .5em}.prose h4{font-size:1.12em;margin-block:1.5em .4em;letter-spacing:-.01em}
+.prose>:is(h2,h3,h4):first-child{margin-top:0}
+.prose a{text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--accent);transition:background .15s}
+.prose a:hover{background:var(--hover,var(--accent));color:var(--hover-ink,var(--ink));text-decoration-color:currentColor}
+.prose ul,.prose ol{padding-left:1.35em}.prose li{margin-block:.35em}.prose li>p{margin-bottom:.4em}.prose li::marker{color:var(--marker,var(--accent))}
+.prose ul{list-style:square}
+.prose blockquote{margin-inline:0;padding:.2em 0 .2em 1.2em;border-left:6px solid var(--accent)}.prose blockquote p+p{margin-top:.8em}
+.prose img{display:block;max-width:100%;height:auto;max-height:640px;width:auto;background:#fff}
+.prose hr{border:0;height:1px;background:var(--line);margin-block:2.4em}
+.prose code{font-variant-ligatures:none;font-family:var(--mono);font-size:max(13px,.86em);background:var(--chip);padding:.1em .3em;overflow-wrap:anywhere}
+.prose .code,.prose .table,.prose .mermaid-src{max-width:var(--wide,var(--measure,35em));margin-block:1.6em}
+.prose pre{margin:0;overflow-x:auto;font:400 14px/1.6 var(--mono);font-variant-ligatures:none;tab-size:4}
+.prose pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+.prose .code,.prose .mermaid-src{background:var(--sh-background);color:var(--sh-foreground);border:var(--codeborder,0)}
+.prose .code pre{padding:20px 22px 22px}
+.prose .code::before,.prose .mermaid-src::before{content:attr(data-lang);display:block;font:400 13px/1 var(--mono);padding:12px 22px;border-bottom:1px solid var(--codeline);color:var(--sh-token-comment)}
+.prose .mermaid-src::before{content:'diagram source, mermaid';margin:0 0 18px;position:sticky;left:0}
+.prose .mermaid-src code{display:block;padding:0 22px 22px;width:max-content}
+.prose .table{overflow-x:auto;border:1px solid var(--line)}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.prose th,.prose td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:9.5em}
+.prose td+td,.prose th+th{border-left:1px solid var(--line)}.prose tr:last-child td{border-bottom:0}
+.prose th{font-weight:600;background:var(--chip)}.prose td code{white-space:normal}
+.prose .video{display:block;padding:20px 22px;border:1px solid var(--line);text-decoration:none;background:var(--chip)}
+.prose .video span{display:block;font:400 13px/1.3 var(--mono);margin-bottom:8px}.prose .video span::before{content:'▶  '}.prose .video strong{font-weight:600}
+.prose .embed{padding:44px 22px;border:1px dashed var(--dash,var(--ink));font:400 14px/1.5 var(--mono);text-align:center}
+@media(max-width:600px){.prose{--fs:17px}.prose h2{font-size:1.6em}.prose .code pre{padding:16px}.prose pre{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.noprint{display:none}}
+:root{--paper:#f6f4ea;--ink:#101013;--line:#d9d6c7;--accent:#fa500f;--chip:#eae7d8;--sans:'Hanken Grotesk',system-ui,sans-serif;--display:'Bricolage Grotesque',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--focus:#0b55a8;--hover:#ffcf45;--off:76px;--dw:500;
+ --W:clamp(66px,16.5vw,250px);--gut:clamp(18px,2.4vw,36px);--right:clamp(14px,4vw,64px);
+ --sh-background:#1b1416;--sh-foreground:#f6efe2;--codeline:#43353a;--sh-token-comment:#b3a49f;--sh-token-constant:#ffc83a;--sh-token-function:#ffdd73;--sh-token-keyword:#ff8d66;--sh-token-punctuation:#d3c6bd;--sh-token-string:#f7b7a0;--sh-token-string-expression:#f7b7a0}
+.bar{position:sticky;top:0;z-index:30;display:flex;background:var(--paper);border-bottom:1px solid var(--ink);font-weight:600;letter-spacing:-.01em}
+.bar a{min-height:52px;display:flex;align-items:center;padding:0 18px;text-decoration:none;border-left:1px solid var(--ink)}
+.bar a:first-child{border:0;padding-left:var(--gut);margin-right:auto;font:600 19px var(--display);letter-spacing:-.025em}.bar a:hover{background:var(--ink);color:var(--paper)}
+.yrs{display:flex}.bar .yrs a{border-left:1px solid var(--ink);margin:0;padding:0 18px}.bar .yrs .yr{font:400 15px var(--mono);letter-spacing:-.03em}
+
+/* Home: a cross-section. Newest on top, one shaft down to where it started */
+.surface{padding:clamp(20px,3.4vw,50px) calc(var(--right) + var(--W) + 24px) clamp(20px,3vw,42px) var(--gut)}
+.surface h1{font:600 clamp(48px,8.9vw,150px)/.88 var(--display);letter-spacing:-.04em}
+.surface p{font-size:clamp(17px,1.5vw,21px);line-height:1.4;margin-top:clamp(18px,2.6vw,38px);max-width:31em}
+.ground{position:relative}
+.layers{list-style:none;padding:0;margin:0}
+.layer{background:var(--c);color:var(--t);border-top:1px solid color-mix(in srgb,var(--t) 40%,transparent);display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 20px;padding:15px calc(var(--right) + var(--W) + 28px) 15px var(--gut);min-height:var(--h);text-decoration:none;scroll-margin-top:53px;align-content:start}
+.layer{grid-template-rows:auto 1fr}.layer .d{grid-row:1/3;font:400 14px/1.4 var(--mono);letter-spacing:-.02em;padding-top:.35em}
+.layer b{font:500 var(--f)/1.02 var(--display);letter-spacing:-.035em;text-wrap:balance}
+.layer .s{grid-column:2;font-size:17px;line-height:1.4;margin-top:9px;max-width:36em}
+.layer:hover,.layer:focus-visible{background:var(--t);color:var(--c)}.layer:focus-visible{outline-offset:-6px;outline-color:var(--c)}
+.shaft{position:absolute;z-index:5;right:var(--right);width:var(--W);top:calc(var(--W)*-1);bottom:0;pointer-events:none}
+.shaft::before{content:'';position:absolute;inset:calc(var(--W)*.5) 0 0;background:#101013}
+.car{position:sticky;top:76px;background:var(--paper);color:var(--ink)}
+.car svg{width:100%;height:auto;aspect-ratio:1;overflow:visible}
+.car p{background:var(--ink);color:#ffdd73;font:400 clamp(13px,1.25vw,17px)/1 var(--mono);letter-spacing:-.03em;padding:12px 0;text-align:center}
+.bed{background:#101013;color:#f6f4ea;padding:clamp(40px,6vw,90px) calc(var(--right) + var(--W) + 28px) clamp(40px,6vw,90px) var(--gut);min-height:calc(100dvh - 118px);align-content:center;display:grid;grid-template-columns:150px minmax(0,1fr);gap:0 20px;scroll-margin-top:52px}
+.bed h2{grid-column:2;font:500 clamp(36px,5.6vw,92px)/.92 var(--display);letter-spacing:-.05em;margin-bottom:.5em}.bed p{grid-column:2;font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:33em}.bed p+p{margin-top:.9em}
+footer{background:#101013;color:#f6f4ea;border-top:1px solid #45454d;display:flex;font-weight:600}footer>*{padding:20px var(--gut);text-decoration:none}footer span{flex:1}footer a{border-left:1px solid #45454d}footer a:hover{background:#ffcf45;color:var(--ink)}
+footer :focus-visible,.bed :focus-visible{outline-color:#ffdd73}
+
+/* Article: you stand in one layer, with its neighbours above and below */
+.near{display:flex;align-items:baseline;gap:20px;background:var(--c);color:var(--t);text-decoration:none;padding:11px var(--gut);min-height:46px;border-top:1px solid color-mix(in srgb,var(--t) 40%,transparent);font-weight:600;line-height:1.3}
+.near span{font:400 14px/1.4 var(--mono);letter-spacing:0;flex:0 0 150px}.near:hover{background:var(--t);color:var(--c)}
+.near.big{padding-block:26px 40px;font:500 clamp(24px,3.4vw,50px)/1.02 var(--display);letter-spacing:-.04em}
+.face{background:var(--c);color:var(--t);display:grid;grid-template-columns:minmax(0,1fr) var(--W);gap:0 40px;padding:0 var(--right) 0 var(--gut);border-top:1px solid color-mix(in srgb,var(--t) 40%,transparent);align-items:end}
+.face .in{padding:clamp(24px,3vw,44px) 0 clamp(26px,3vw,44px)}
+.face h1{font:600 clamp(38px,6.7vw,112px)/.92 var(--display);letter-spacing:-.04em;text-wrap:balance;overflow-wrap:break-word}.face h1.long{font-size:clamp(34px,5vw,80px)}
+.face .s{font-size:clamp(18px,1.65vw,24px);line-height:1.38;margin-top:24px;max-width:33em}
+.face .car{position:static;align-self:end}.face .car p{color:#ffdd73}
+.body{--col:clamp(190px,23vw,330px);border-left:clamp(8px,1.2vw,18px) solid var(--c);padding:0 0 70px}
+.sec{display:grid;grid-template-columns:var(--col) minmax(0,54rem);gap:0 clamp(24px,3.4vw,52px);padding:44px var(--right) 0 calc(var(--gut) - 4px);max-width:none!important;margin:0!important}
+.sec+.sec::before{content:'';grid-column:1/-1;border-top:1px solid var(--ink);margin-bottom:26px}
+.sec+.sec{padding-top:34px}
+.sec>.side>:is(h2,h3,h4){position:sticky;top:74px;margin:0;font-size:clamp(21px,1.85vw,27px);line-height:1.08;letter-spacing:-.03em;font-weight:600}
+.sec>.side dl{margin:0;font-size:16px;line-height:1.35;position:sticky;top:74px}.sec dt{font:400 13px/1.4 var(--mono);color:#5e5b50}.sec dd{margin:0 0 14px;font-weight:600}
+.txt>*{max-width:36em;margin-block:0 1.15em}.txt>:is(h2,h3,h4){margin-top:1.6em}.txt>:first-child{margin-top:0}.txt>:is(.code,.table,.mermaid-src){max-width:none}.txt>:last-child{margin-bottom:0}
+.prose{--fs:18.5px;--measure:none}
+.prose h3{font-size:1.38em}
+
+@media(max-width:1000px){.layer,.bed{grid-template-columns:92px minmax(0,1fr)}.bar .yr{padding:0 12px}.near span{flex-basis:92px}.body{--col:170px}}
+@media(max-width:760px){
+ .yrs{order:3;flex:1 0 100%;border-top:1px solid var(--ink)}.bar{flex-wrap:wrap}.bar a{min-height:48px}.bar .yrs a{flex:1;justify-content:center;min-height:44px}.bar .yrs a:first-child{border-left:0}
+ .surface{padding-right:var(--gut);padding-bottom:18px}.surface p{padding-right:calc(var(--W) + 12px);min-height:var(--W);font-size:17px}
+ .layer{display:block;padding-block:13px 15px;padding-right:calc(var(--right) + var(--W) + 16px);scroll-margin-top:96px}.layer{grid-template-rows:auto 1fr}.layer .d{grid-row:1/3;display:block;padding:0 0 7px;font-size:13px}.layer b{font-size:min(var(--f),25px)}.layer .s{display:none}.layer.t .s{display:block;font-size:16px}
+ .car{top:112px}.bed{display:block;padding-right:calc(var(--right) + var(--W) + 16px)}
+ .reading .yrs{display:none}
+ .near{display:block}.near span{display:block;margin-bottom:3px;font-size:13px}.near.big span{margin-bottom:12px}
+ .face{display:block;position:relative}.face .car{position:absolute;right:var(--right);bottom:0;width:66px}.face .in{padding-bottom:26px}.face .s{padding-right:70px;margin-top:18px}
+ .sec{display:block;padding:30px 18px 0 14px}.sec>.side>:is(h2,h3,h4){position:static;font-size:26px;margin-bottom:.6em}.sec>.side dl{position:static;display:flex;flex-wrap:wrap;gap:0 26px;margin-bottom:10px}
+ .prose{--fs:17.5px}
+ footer{flex-wrap:wrap}footer span{flex:1 0 100%}footer a{flex:1;border-top:1px solid #45454d}footer a:first-of-type{border-left:0}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#posts">Skip to the posts</a>
+<header class="bar"><a href="#">Wouter on Architecture</a><a class="ab" href="#about">About</a></header>
+<main id="main"></main>
+<footer><span id="sl"></span><a class="gh">GitHub</a><a class="li">LinkedIn</a></footer>
+<script src="../kit/kit.js"></script>
+<script>
+const K=window.KIT,P=K.posts,BY=Object.fromEntries(P.map(p=>[p.slug,p]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const mon=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const langAttr=p=>p.lang==='nl'?' lang="nl"':'';
+const newer=p=>P[P.indexOf(p)-1],older=p=>P[P.indexOf(p)+1];
+
+// Every state between the kit's V.1 (t=0) and its V.674 (t=1): stray unit segments go, missing edges arrive.
+const MARK=(()=>{const a=[],b=[];
+ K.v1.H.forEach(([y,s,e])=>{for(let x=s;x<e;x++)a.push('H'+x+','+y)});K.v1.V.forEach(([x,s,e])=>{for(let y=s;y<e;y++)a.push('V'+x+','+y)});
+ for(let i=0;i<6;i++)b.push('H'+i+',0','H'+i+',6','V0,'+i,'V6,'+i);
+ let r=674;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const steps=[...a.filter(s=>!b.includes(s)).map(s=>['-',s]),...b.filter(s=>!a.includes(s)).map(s=>['+',s])].map(s=>[rnd(),s]).sort((x,y)=>x[0]-y[0]).map(s=>s[1]);
+ const d=s=>{const [x,y]=s.slice(1).split(',').map(Number);return s[0]==='H'?[x,y,x+1,y]:[x,y,x,y+1]};
+ return {steps,at(t){const set=new Set(a),n=Math.round(Math.max(0,Math.min(1,t))*steps.length);for(const [o,s] of steps.slice(0,n))o==='-'?set.delete(s):set.add(s);return [...set].map(d)},
+  path(t){return t<=0?K.v1Path():t>=1?K.v674Path:this.at(t).map(([x,y,u,v])=>`M${x} ${y}L${u} ${v}`).join('')}}})();
+
+// Clean up an article's HTML: unique heading ids, working links, labelled code.
+function prep(html,post){const el=document.createElement('div');el.className='prose';el.lang=post.lang;el.innerHTML=html;
+ const seen={},toc=[];
+ $$('h2,h3,h4',el).forEach(h=>{let id=h.id||'s-'+toc.length;if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;h.id=id;toc.push({id,level:+h.tagName[1],text:h.textContent,el:h})});
+ $$('a[href]',el).forEach(a=>{const h=a.getAttribute('href');
+  if(h[0]==='#'){const k=h.slice(1);if(BY[k])return;if($('#'+CSS.escape(k),el))a.setAttribute('href','#'+post.slug+'/'+k);else a.replaceWith(...a.childNodes)}
+  else{if(h[0]==='/')a.href='https://wouteronarchitecture.com'+h;a.rel='noopener';a.target='_blank'}});
+ $$('.table',el).forEach(t=>{t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-label','Table')});
+ $$('.code',el).forEach(c=>$('pre',c)?.setAttribute('aria-label','Code: '+c.dataset.lang));
+ $$('pre.mermaid-src',el).forEach(m=>{m.tabIndex=0;m.setAttribute('aria-label','Diagram source, Mermaid')});
+ return {el,toc}}
+
+// Router. '#slug' or '#slug/heading' is an article; anything else is home (optionally scrolled to that id).
+let route={},seenHome=0,byLink=false,token=0;
+document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){byLink=true;setTimeout(()=>byLink=false,400)}});
+addEventListener('scroll',()=>{if(route.view==='home')seenHome=scrollY},{passive:true});
+async function go(D){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+ const [slug,anchor]=h.split('/'),post=BY[slug],my=++token,clicked=byLink;
+ const to=id=>{const t=id&&document.getElementById(id);if(t){t.scrollIntoView();if(!t.hasAttribute('tabindex'))t.tabIndex=-1;t.focus({preventScroll:true})}return !!t};
+ if(post&&route.slug===slug){if(!to(anchor))(D.top||(()=>scrollTo(0,0)))();return}
+ if(post){let html;try{html=await K.load(slug)}catch{html='<p>This post could not be loaded. Go back and try again.</p>'}
+  if(my!==token)return;const was=route;route={view:'article',slug};document.title=post.title+' · '+K.site.title;
+  D.article(post,prep(html,post),was);(D.top||(()=>scrollTo(0,0)))();
+  if(anchor)to(anchor);else if(was.view)$('#title')?.focus({preventScroll:true})}
+ else{const was=route.view,y=seenHome;route={view:'home',hash:h};document.title=K.site.title+' · '+K.site.slogan;
+  D.home(h,was);if(!to(h)&&was)scrollTo(0,clicked?0:y)}}
+const boot=D=>{addEventListener('hashchange',()=>go(D));go(D)};
+
+$('#sl').textContent=K.site.slogan;$('.gh').href=K.site.github;$('.li').href=K.site.linkedin;$$('.gh,.li').forEach(a=>{a.rel='me noopener';a.target='_blank'});
+const YEARS=[...new Set(P.map(p=>p.date.slice(0,4)))];
+$('.ab').insertAdjacentHTML('beforebegin','<nav class="yrs" aria-label="Years">'+YEARS.map((y,i)=>`<a class="yr" href="#y${y}" aria-label="Posts from ${y}">${y}</a>`).join('')+'</nav>');
+
+// Colour by depth, and whichever ink reads best on it
+const EARTH=['#ffe28a','#ffcf45','#ffaf01','#ff8f0a','#ff6a1a','#ee3f12','#cf1f0a','#9c1409','#64100f','#331013'];
+const rgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const lum=c=>c.map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+const tone=p=>{const t=P.indexOf(p)/(P.length-1),x=t*(EARTH.length-1),i=Math.min(EARTH.length-2,Math.floor(x)),f=x-i,a=rgb(EARTH[i]),b=rgb(EARTH[i+1]),c=a.map((v,k)=>Math.round(v+(b[k]-v)*f)),L=lum(c);
+ return `--c:rgb(${c});--t:${(L+.05)/.05>(1.05)/(L+.05)?'#000000':'#ffffff'}`};
+const fig=(t,v,m=(1-t)*.62)=>`<svg viewBox="${-m} ${-m} ${6+2*m} ${6+2*m}" fill="none" stroke="currentColor" stroke-width=".2" stroke-linecap="square" aria-hidden="true"><path d="${MARK.path(t)}"/></svg><p>V.${v}</p>`;
+let frame=0;
+
+function home(){
+ document.body.classList.remove('reading');let y='';
+ $('#main').innerHTML=`<section class="surface"><h1>If it looks simple,<br>it was hard.</h1><p>The square on the surface is V.674. Follow the shaft down through every post to V.1. The longer the read, the thicker the layer.</p></section>
+ <div class="ground"><ul class="layers" id="posts">${P.map(p=>{const q=p.date.slice(0,4),id=q!==y?` id="y${q}"`:'';y=q;return `<li><a class="layer${p.minutes>=7?' t':''}"${id} href="#${p.slug}" style="${tone(p)};--h:${Math.round(60+p.minutes*3.3)}px;--f:${Math.round(22+Math.min(p.minutes,38)*.75)}px"${langAttr(p)}><span class="d" lang="en">${mon(p.date)}<br>${p.minutes} min</span><b>${p.titleHtml}</b>${p.minutes>=5?`<span class="s">${esc(p.subtitle)}</span>`:''}</a></li>`}).join('')}</ul>
+ <section class="bed" id="about"><h2>About</h2>${K.site.about.map(p=>`<p>${esc(p)}</p>`).join('')}</section>
+ <div class="shaft" aria-hidden="true"><div class="car"></div></div></div>`;
+ const car=$('.car');let last=-1;
+ const ride=()=>{if(!car.isConnected)return;const d=Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight-2))),v=674-Math.round(673*d);if(v===last)return;last=v;car.innerHTML=fig(1-d,v)};
+ car.innerHTML=fig(1,674);ride();
+ window.onscroll=()=>{if(route.view!=='home'||frame)return;frame=requestAnimationFrame(()=>{frame=0;ride()})};window.onresize=ride;
+}
+function article(p,{el,toc}){
+ document.body.classList.add('reading');window.onscroll=null;
+ // group the text under its top-level headings, so each heading can hang beside its section
+ const lv=toc.length?Math.min(...toc.map(t=>t.level)):0,secs=[];const add=()=>{const s=document.createElement('section');s.className='sec';s.innerHTML='<div class="side"></div><div class="txt"></div>';secs.push(s);return s};
+ let cur=add();cur.firstChild.innerHTML=`<dl lang="en"><div><dt>Published</dt><dd><time datetime="${p.date}">${day(p.date)}</time></dd></div><div><dt>Reading time</dt><dd>${p.minutes} min</dd></div><div><dt>Topic</dt><dd>${esc(K.topics[p.topic])}</dd></div></dl>`;
+ [...el.childNodes].forEach(n=>{if(lv&&n.tagName==='H'+lv){cur=add();cur.firstChild.append(n)}else if(n.tagName!=='HR')cur.lastChild.append(n)});
+ el.replaceChildren(...secs);
+ const i=P.indexOf(p),t=1-i/(P.length-1),up=newer(p),down=older(p),down2=down&&older(down);
+ $('#main').innerHTML=`<article lang="${p.lang}" style="${tone(p)}">${up?`<a class="near" href="#${up.slug}" style="${tone(up)}"${langAttr(up)}><span lang="en">Newer</span><em style="font-style:normal">${up.titleHtml}</em></a>`:''}
+ <header class="face"><div class="in"><h1 id="title" tabindex="-1"${p.title.length>44?' class="long"':''}>${p.titleHtml}</h1><p class="s">${esc(p.subtitle)}</p></div><div class="car" aria-hidden="true">${fig(t,1+Math.round(673*t))}</div></header>
+ <div class="body"></div></article>
+ <nav aria-label="Older posts">${down?`<a class="near big" href="#${down.slug}" style="${tone(down)}"${langAttr(down)}><span lang="en">Older</span><em style="font-style:normal">${down.titleHtml}</em></a>`:''}${down2?`<a class="near" href="#${down2.slug}" style="${tone(down2)}"${langAttr(down2)}><span lang="en">Below that</span><em style="font-style:normal">${down2.titleHtml}</em></a>`:''}<a class="near" href="#posts" style="--c:#101013;--t:#f6f4ea"><span>All posts</span><em style="font-style:normal">Back to the cross-section</em></a></nav>`;
+ $('.body').append(el);
+}
+boot({home,article});
+</script>
+</body>
+</html>

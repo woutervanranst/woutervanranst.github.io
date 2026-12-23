@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{--font:Figtree,sans-serif;--bg:#f6eeea;--ink:#33211b;--dim:#76605a;--line:#e2d3cc;--w:660px}
+.frame{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw;padding:0 var(--pad)}.yr{position:sticky;top:7vh;align-self:start;margin-top:7vh;font-weight:300;font-size:clamp(64px,10vw,150px);line-height:.85;letter-spacing:-.05em}.frame article,.frame .pn{margin:0;padding-inline:0}.i{padding:9vh var(--pad) 12vh;display:flex;justify-content:space-between;gap:30px;align-items:end;flex-wrap:wrap}.i h1{font-weight:400;font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;line-height:1.2}
+.y{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4vw;padding:0 var(--pad) 11vh}.y h2{position:sticky;top:26px;align-self:start;font-weight:300;font-size:clamp(64px,10vw,150px);line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.y .li a{font-size:18.5px;padding:10px 0}
+@media(max-width:760px){.y{grid-template-columns:minmax(0,1fr);gap:22px}.y h2{position:static}.frame{grid-template-columns:minmax(0,1fr)}.yr{position:static;margin-top:3vh}.i{padding-block:5vh 9vh}}
+</style></head><body>
+<main data-view="home"><div id="tp"></div><div class="i"><h1>If it looks simple, it was hard.</h1><div id="fig"></div></div><div id="l"></div><section class="y"><h2 style="font-size:clamp(30px,4vw,54px);letter-spacing:-.03em;line-height:1" id="about">About</h2><div><div class="about" id="ab"></div><div id="k"></div></div></section></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+S.put('tp',S.top());S.put('fig',S.pair(.1));S.put('l',W.years.map(y=>`<section class="y"><h2>${y}</h2><ul class="li">${S.li(P.filter(p=>p.date.startsWith(y)),d=>W.date(d,{day:'numeric',month:'short'}))}</ul></section>`).join(''));S.put('ab',S.about());S.put('k',S.links());S.post({aside:'<p class="yr" id="yr" aria-hidden="true"></p>'});W.start({post(p){$('yr').textContent=p.date.slice(0,4)}});}
+</script></body></html>

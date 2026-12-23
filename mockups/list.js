@@ -1,0 +1,23 @@
+window.MOCKUPS=[
+{dir:'w1-slider',name:'Schuifregelaar',idea:'Sleep van V.1 naar V.674 en de hele pagina ruimt zichzelf op. In een artikel wordt de regelaar je leesvoortgang.'},
+{dir:'w2-revisions',name:'Revisielog',idea:'Elke post is een versie. Het teken links wordt per post een stap eenvoudiger, van warboel tot vierkant.'},
+{dir:'w3-floorplan',name:'Grondplan',idea:'V.1 blijkt een plattegrond: 19 kamers, met je posts erin. Haal de muren weg en je houdt één lijst over.'},
+{dir:'w4-square',name:'Eén vierkant',idea:'Eén post per scherm, in het vierkant. V.1 toont alle 47 tegelijk; een klik maakt van het vierkant de pagina.'},
+{dir:'w5-newspaper',name:'Krant',idea:'De voorpagina legt zichzelf met backtracking, zoals in je Prolog-post. Vraag gerust een nieuwe opmaak.'},
+{dir:'m1-reduce',name:'Minder',idea:'Versleep de regelaar en oudere posts vallen weg, terwijl de titels groeien. In een artikel kies je alles, enkel de eerste zinnen of enkel de tussentitels.'},
+{dir:'m2-plan',name:'Plattegrond',idea:'Alle 47 posts in één kleurvlak per thema, met V.1 als muren eroverheen. Het vierkant ernaast toont de post die je aanwijst.'},
+{dir:'m3-tower',name:'Toren',idea:'47 verdiepingen, warrig onderaan en strak bovenaan. De toren gaat open bij de post waar je bent. De donkere van de reeks.'},
+{dir:'m4-halves',name:'Twee helften',idea:'Je afbeelding is de layout: links V.1 met alles, rechts V.674 met rust. Een artikel opent in het vierkant.'},
+{dir:'m5-strata',name:'Aardlagen',idea:'Posts als lagen: nieuw bovenaan, hoe langer het stuk, hoe dikker de laag. Een vierkant zakt door de schacht en wordt V.1.'},
+{dir:'s01-list',name:'Lijst',idea:'Je slagzin, twee zinnen over jou en de titels. Meer niet.'},
+{dir:'s02-margin',name:'Marge',idea:'De homepage begint meteen met je nieuwste stuk. In de marge wordt V.1 een vierkant terwijl je leest.'},
+{dir:'s03-paragraph',name:'Alinea',idea:'De hele homepage is één alinea. De onderstreepte woorden zijn je navigatie.'},
+{dir:'s04-register',name:'Register',idea:'Een sorteerbare lijst met dunne lijnen en één oranje vierkant. De rustigste versie van de Mistral-sfeer.'},
+{dir:'s05-titlepage',name:'Titelblad',idea:'Opent als een boek: titelblad, inhoudstafel, en V.1 helemaal achteraan.'},
+{dir:'s06-night',name:'Nacht',idea:'Donker, met alleen de vijf nieuwste titels. De rest staat een klik verder.'},
+{dir:'s07-square',name:'Leeg vierkant',idea:'Een leeg vierkant naast een lijst. Wijs een titel aan en het vierkant vertelt waarover het gaat.'},
+{dir:'s08-years',name:'Jaren',idea:'Vier jaartallen, met de titels ernaast.'},
+{dir:'s09-search',name:'Zoekveld',idea:'Eén veld en zeven titels, in één kleur. Typ en de lijst wordt korter.'},
+{dir:'s10-five',name:'Vijf regels',idea:'Vijf thema’s, vijf vierkanten. Klik er een open en het wordt V.1.'},
+{dir:'b01-blue-halves',name:'Twee helften, blauw',idea:'Blauw bevat alles wat er is, wit het ene dat je leest. Een artikel opent in het vierkant, en terwijl je leest groeit V.1 naar V.674.'}
+];

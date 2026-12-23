@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{color-scheme:dark;--font:"Hanken Grotesk",sans-serif;--bg:#151515;--ink:#eceae6;--dim:#a09d97;--line:#333;--w:660px}
+.c{min-height:calc(100vh - 92px);display:flex;flex-direction:column;justify-content:space-between;gap:9vh;padding:7vh var(--pad) 6vh}.sl{display:flex;align-items:center;gap:26px;font-size:20px;color:var(--dim)}.sl svg{width:44px}
+.n a{display:block;padding:9px 0;font-weight:300;font-size:clamp(25px,3.2vw,42px);line-height:1.22;letter-spacing:-.02em;max-width:26em}.n li:nth-child(n+2){color:#bdbab4}.n li a:hover{color:#fff;text-decoration:none}.all{padding:12px 0;color:var(--dim)}.all:hover{color:var(--ink)}
+.p{max-width:760px;margin:auto;padding:5vh 24px 10vh}.p h1{font-weight:400;font-size:34px;letter-spacing:-.02em;margin-bottom:26px}article h1{font-weight:400}
+</style></head><body>
+<div data-view="home posts about" id="tp"></div><main data-view="home"><div class="c"><h1 class="sl" style="font-weight:400"><span id="m" style="display:contents"></span>If it looks simple, it was hard.</h1><div><ul class="n" id="n"></ul><a class="all" href="#posts" style="display:inline-block;margin-top:22px">All 47 posts</a></div></div></main>
+<main data-view="posts" hidden><div class="p"><h1>All posts</h1><ul class="li" id="l"></ul></div></main><main data-view="about" hidden><div class="p"><h1>About</h1><div class="about" id="ab"></div><div id="k" style="margin-top:30px"></div><div id="fig" style="margin-top:12vh"></div></div></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+S.put('tp',S.top());S.put('m',W.svg(0,.1)+W.svg(1,.1));S.put('n',P.slice(0,5).map(p=>`<li><a href="#${p.slug}">${S.t(p)}</a></li>`).join(''));S.put('l',S.li(P));S.put('ab',S.about());S.put('k',S.links());S.put('fig',S.pair(.1));S.post();W.start();}
+</script></body></html>

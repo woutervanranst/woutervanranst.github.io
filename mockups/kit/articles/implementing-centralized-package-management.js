@@ -1,0 +1,1 @@
+window.KIT.articles["implementing-centralized-package-management"]="<p>TL;DR use <a href=\"https://github.com/Webreaper/CentralisedPackageConverter\">Webreaper/CentralisedPackageConverter: Converts a project to use Centralised Package Management</a></p>\n";

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Host+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+a{color:inherit}button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+svg{display:block}s{text-decoration-thickness:.055em}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:2px}
+#title:focus,[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:8px;top:-80px;z-index:99;background:var(--ink);color:var(--paper);padding:12px 18px}.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prose{font-size:var(--fs,18px);line-height:1.62;overflow-wrap:break-word;hanging-punctuation:first}
+.prose>*{max-width:var(--measure,35em);margin-block:0 1.15em}
+.prose>*:last-child{margin-bottom:0}
+.prose h2,.prose h3,.prose h4{font-family:var(--display,var(--sans));font-weight:var(--dw,600);line-height:1.12;letter-spacing:-.025em;text-wrap:balance;scroll-margin-top:var(--off,80px)}
+.prose h2{font-size:1.85em;margin-block:1.9em .6em}.prose h3{font-size:1.4em;margin-block:1.7em .5em}.prose h4{font-size:1.12em;margin-block:1.5em .4em;letter-spacing:-.01em}
+.prose>:is(h2,h3,h4):first-child{margin-top:0}
+.prose a{text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--accent);transition:background .15s}
+.prose a:hover{background:var(--hover,var(--accent));color:var(--hover-ink,var(--ink));text-decoration-color:currentColor}
+.prose ul,.prose ol{padding-left:1.35em}.prose li{margin-block:.35em}.prose li>p{margin-bottom:.4em}.prose li::marker{color:var(--marker,var(--accent))}
+.prose ul{list-style:square}
+.prose blockquote{margin-inline:0;padding:.2em 0 .2em 1.2em;border-left:6px solid var(--accent)}.prose blockquote p+p{margin-top:.8em}
+.prose img{display:block;max-width:100%;height:auto;max-height:640px;width:auto;background:#fff}
+.prose hr{border:0;height:1px;background:var(--line);margin-block:2.4em}
+.prose code{font-variant-ligatures:none;font-family:var(--mono);font-size:max(13px,.86em);background:var(--chip);padding:.1em .3em;overflow-wrap:anywhere}
+.prose .code,.prose .table,.prose .mermaid-src{max-width:var(--wide,var(--measure,35em));margin-block:1.6em}
+.prose pre{margin:0;overflow-x:auto;font:400 14px/1.6 var(--mono);font-variant-ligatures:none;tab-size:4}
+.prose pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+.prose .code,.prose .mermaid-src{background:var(--sh-background);color:var(--sh-foreground);border:var(--codeborder,0)}
+.prose .code pre{padding:20px 22px 22px}
+.prose .code::before,.prose .mermaid-src::before{content:attr(data-lang);display:block;font:400 13px/1 var(--mono);padding:12px 22px;border-bottom:1px solid var(--codeline);color:var(--sh-token-comment)}
+.prose .mermaid-src::before{content:'diagram source, mermaid';margin:0 0 18px;position:sticky;left:0}
+.prose .mermaid-src code{display:block;padding:0 22px 22px;width:max-content}
+.prose .table{overflow-x:auto;border:1px solid var(--line)}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.prose th,.prose td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:9.5em}
+.prose td+td,.prose th+th{border-left:1px solid var(--line)}.prose tr:last-child td{border-bottom:0}
+.prose th{font-weight:600;background:var(--chip)}.prose td code{white-space:normal}
+.prose .video{display:block;padding:20px 22px;border:1px solid var(--line);text-decoration:none;background:var(--chip)}
+.prose .video span{display:block;font:400 13px/1.3 var(--mono);margin-bottom:8px}.prose .video span::before{content:'▶  '}.prose .video strong{font-weight:600}
+.prose .embed{padding:44px 22px;border:1px dashed var(--dash,var(--ink));font:400 14px/1.5 var(--mono);text-align:center}
+@media(max-width:600px){.prose{--fs:17px}.prose h2{font-size:1.6em}.prose .code pre{padding:16px}.prose pre{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.noprint{display:none}}
+:root{--paper:#fafaf4;--ink:#101013;--line:#d9d7cb;--accent:#fa500f;--chip:#f0eee3;--field:#ffdd73;
+ --sans:'Host Grotesk',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--focus:#101013;--hover:#ffdd73;--measure:37em;--bar:52px;--off:76px;--wide:52em;
+ --sh-background:#101013;--sh-foreground:#f2f1e8;--codeline:#33333a;--sh-token-comment:#a19f95;--sh-token-constant:#ffaf01;--sh-token-function:#ffdd73;--sh-token-keyword:#ff8a5c;--sh-token-punctuation:#c9c7bb;--sh-token-string:#f8c9a8;--sh-token-string-expression:#f8c9a8}
+.bar{position:sticky;top:0;z-index:20;display:flex;height:var(--bar);background:var(--paper);border-bottom:1px solid var(--ink)}
+.bar a{display:flex;align-items:center;padding:0 18px;text-decoration:none;font-weight:500;letter-spacing:-.02em;border-right:1px solid var(--ink);white-space:nowrap}
+.bar a:hover,.bar a:focus-visible{background:var(--ink);color:var(--paper)}
+.bar .brand{gap:12px;font-size:18px}.bar .brand svg{width:22px;height:22px}
+.bar .gap{flex:1;border-right:1px solid var(--ink)}
+.bar a:last-child{border-right:0}
+
+/* Home: a field of titles that fits the screen, and the one control that empties it */
+.home{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;height:calc(100dvh - var(--bar));min-height:620px;background:var(--field);transition:background .25s}
+.field{min-height:0;overflow:hidden;padding:22px 28px 10px}
+.titles{list-style:none;padding:0;font-weight:500;letter-spacing:-.04em;line-height:1.08}
+.titles li{display:inline}
+.titles .nw{white-space:nowrap}.titles .nw::after{content:'';display:inline-block;width:.32em;height:.32em;background:currentColor;margin:0 .1em 0 .3em;vertical-align:.12em}
+.titles li.last .nw::after{display:none}
+.titles a{text-decoration:none;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .12s,color .12s}
+.titles a:hover,.titles a:focus-visible{background:var(--ink);color:var(--field);outline-offset:0}
+.titles .sub{display:none}
+.few .titles li{display:block}.few .titles li+li{margin-top:.32em}.few .titles .nw::after{display:none}
+.few .titles .sub{display:block;font-size:max(17px,.26em);line-height:1.35;letter-spacing:-.01em;font-weight:400;max-width:44em;margin-top:.5em}
+
+.console{border-top:1px solid var(--ink);background:var(--paper)}
+.console .top{display:flex;align-items:stretch;border-bottom:1px solid var(--ink)}
+.console h1{flex:1;font-size:clamp(26px,3.3vw,48px);font-weight:500;letter-spacing:-.045em;line-height:1;padding:17px 28px 19px;white-space:nowrap}
+.topics{display:flex}
+.topics button{border-left:1px solid var(--ink);padding:0 16px;font-weight:500;font-size:15px;letter-spacing:-.01em;min-height:44px;white-space:nowrap}
+.topics button:hover{background:var(--chip)}.topics button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rail{display:grid;grid-template-columns:auto 1fr auto;align-items:stretch}
+.end{display:flex;align-items:center;gap:14px;padding:16px 28px;font:400 15px/1.35 var(--mono)}
+.end svg{width:88px;height:88px;flex:none}.end small{font-size:13px}.end b{display:block;font-weight:500;font-size:20px}
+.end:hover{background:var(--chip)}
+.end.v674{text-align:right;flex-direction:row-reverse;border-left:1px solid var(--ink)}.end.v1{text-align:left;border-right:1px solid var(--ink)}
+.track{position:relative;--t:.7;--h:88px;margin:16px 0;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc((100% - var(--h) - 1px)/46)) calc(var(--h)/2) 50%/calc(100% - var(--h)) 14px no-repeat}
+.track::before{content:'';position:absolute;left:0;top:50%;height:2px;margin-top:-1px;width:calc(var(--t)*(100% - var(--h)));background:var(--ink)}
+.handle{position:absolute;top:50%;left:calc(var(--t)*(100% - var(--h)));width:var(--h);height:var(--h);margin-top:calc(var(--h)/-2);background:var(--accent);padding:12px;pointer-events:none}
+.handle::after{content:'';position:absolute;inset:0;border:1px solid var(--ink)}
+.track input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab;touch-action:pan-y}.track input:active{cursor:grabbing}
+.track input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--h);height:var(--h)}.track input::-moz-range-thumb{width:var(--h);height:var(--h);border:0;border-radius:0}
+.track input:focus-visible+.handle{outline:3px solid var(--ink);outline-offset:4px}
+.status{border-top:1px solid var(--ink);padding:0 28px;min-height:44px;font:400 14px/1.4 var(--mono);display:flex;align-items:center;gap:10px}
+.status span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.about{border-top:1px solid var(--ink);display:grid;grid-template-columns:5fr 7fr;scroll-margin-top:var(--bar)}
+.about h2{font-size:clamp(34px,4.6vw,68px);font-weight:500;letter-spacing:-.045em;line-height:1;padding:28px;border-right:1px solid var(--ink)}
+.about div{padding:30px 28px 72px;font-size:22px;line-height:1.45;letter-spacing:-.015em;max-width:34em}.about p+p{margin-top:1em}
+footer{border-top:1px solid var(--ink);display:flex;font-weight:500;background:var(--ink);color:var(--paper)}
+footer p{flex:1;padding:22px 28px;letter-spacing:-.02em}footer a{padding:22px 28px;border-left:1px solid #44444c;text-decoration:none}footer a:hover{background:var(--accent);color:var(--ink)}
+
+/* Article: same instrument, three stops */
+.head{background:var(--field);border-bottom:1px solid var(--ink);padding:34px 28px 26px}
+.head h1{font-weight:500;letter-spacing:-.048em;line-height:.98;font-size:clamp(38px,7.2vw,118px);text-wrap:balance;overflow-wrap:break-word;max-width:13em}
+.head h1.long{font-size:clamp(33px,5.2vw,84px);max-width:17em}
+.head .sub{font-size:clamp(19px,1.9vw,27px);line-height:1.32;letter-spacing:-.02em;max-width:32em;margin-top:26px}
+.head .meta{font:400 14px/1.5 var(--mono);margin-top:34px;display:flex;flex-wrap:wrap;gap:4px 26px}
+.read{padding:64px 28px 90px}.read .prose,.skim{max-width:var(--measure,35em);margin-inline:auto;font-size:19px}
+.read .prose{--fs:19px}
+.read .prose .code,.read .prose .table,.read .prose .mermaid-src{width:min(52rem,100vw - 56px);max-width:none;margin-left:50%;transform:translateX(-50%)}
+.skim{line-height:1.5}.skim h2{font-weight:600;letter-spacing:-.03em;line-height:1.12;font-size:1.6em;margin:1.7em 0 .5em}.skim h2.l3{font-size:1.25em}.skim h2.l4{font-size:1.05em}.skim>:first-child{margin-top:0}
+.skim h2 a{text-decoration:none}.skim h2 a:hover{background:var(--field)}
+.skim p{margin:0 0 .8em}
+.skim.heads h2{margin:0;border-top:1px solid var(--ink)}.skim.heads h2:last-child{border-bottom:1px solid var(--ink)}.skim.heads a{display:block;padding:.62em 0}
+.skim.heads h2.l3 a{padding-left:1.4em}.skim.heads h2.l4 a{padding-left:2.8em}
+.depth{position:sticky;bottom:0;z-index:15;display:flex;background:var(--paper);border-block:1px solid var(--ink);margin:0;padding:0;border-inline:0}
+.depth p{padding:0 28px;display:flex;align-items:center;flex:1;letter-spacing:-.02em;font-weight:500}
+.depth label{position:relative;display:flex;align-items:center;gap:12px;padding:9px 20px 9px 16px;border-left:1px solid var(--ink);cursor:pointer;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.depth label small{display:block;font:400 13px/1.3 var(--mono);letter-spacing:0}
+.depth svg{width:34px;height:34px}.depth input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.depth label:hover{background:var(--chip)}.depth label:has(:checked){background:var(--accent)}.depth label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:-5px}
+.depth label:has(:disabled){color:#66645c;background:none;cursor:not-allowed}
+.pair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.pair a{padding:24px 28px 56px;text-decoration:none;font-size:clamp(20px,2.4vw,34px);font-weight:500;letter-spacing:-.035em;line-height:1.08;text-wrap:balance}
+.pair a+a{border-left:1px solid var(--ink)}.pair a:hover{background:var(--field)}.pair span{display:block;font:400 14px/1 var(--mono);letter-spacing:0;margin-bottom:26px}
+.pair i{display:block}
+
+@media(max-width:1180px){.console .top{display:block}.console h1{border-bottom:1px solid var(--ink)}.topics{overflow-x:auto}.topics button{flex:1 0 auto}.topics button:first-child{border-left:0}}
+@media(max-width:800px){
+ .home{height:auto;min-height:calc(100dvh - var(--bar));grid-template-rows:auto 1fr auto}
+ .field{padding:14px 18px;border-top:0}
+ .titles li{display:block}.titles .nw::after{display:none!important}.titles .nw{white-space:normal}.titles a{display:block;padding:.28em 0;min-height:44px;border-bottom:1px solid #10101333}.few .titles li+li{margin-top:0}.titles .sub{padding-bottom:.6em}
+ .titles a:hover,.titles a:focus-visible{margin-inline:-18px;padding-inline:18px}
+ .console{display:contents}.console .top{order:-1;background:var(--paper)}.rail{position:sticky;bottom:0;z-index:5;background:var(--paper);border-block:1px solid var(--ink)}.status{display:none}
+ .console h1{padding:13px 18px 14px;font-size:clamp(23px,6.6vw,40px)}
+ .end{padding:10px 12px;flex-direction:column!important;gap:6px;text-align:center!important;font-size:13px}.end svg{width:54px;height:54px}.end small{display:none}.end b{font-size:14px;font-weight:400}
+ .track{--h:62px;margin:0 10px;background-image:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px calc((100% - var(--h) - 1px)/23))}.handle{padding:9px}
+ .status{padding:0 18px;font-size:13px}
+ .about{grid-template-columns:1fr}.about h2{border-right:0;padding:24px 18px 0}.about div{padding:20px 18px 50px;font-size:19px}
+ .head{padding:26px 18px 20px}.read{padding:40px 18px 60px}.read .prose .code,.read .prose .table,.read .prose .mermaid-src{width:calc(100vw - 36px)}.read .prose,.skim{--fs:18px;font-size:18px}
+ .depth p{display:none}.depth label{flex:1;padding:8px 10px;gap:9px;font-size:14px}.depth label:first-of-type{border-left:0}.depth svg{width:26px;height:26px}
+ .pair a{padding:18px 18px 36px}
+}
+@media(max-width:560px){.bar a{padding:0 13px;font-size:15px}.bar .brand{font-size:16px;gap:9px}.bar .ext{display:none}.bar .gap{border-right:0}.bar a:last-child,.bar .ab{border-left:1px solid var(--ink)}
+ .pair{grid-template-columns:1fr}.pair a+a{border-left:0;border-top:1px solid var(--ink)}footer{flex-wrap:wrap}footer p{flex:1 0 100%;padding:18px}footer a{flex:1;border-top:1px solid #44444c;padding:18px}footer a:first-of-type{border-left:0}.depth label small{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#posts">Skip to the posts</a>
+<header class="bar"><a class="brand" href="#"><span id="logo"></span>Wouter on Architecture</a><span class="gap"></span><a class="ab" href="#about">About</a><a class="ext" id="gh">GitHub</a><a class="ext" id="li">LinkedIn</a></header>
+<main id="main"></main>
+<footer><p id="sl"></p><a id="gh2">GitHub</a><a id="li2">LinkedIn</a></footer>
+<script src="../kit/kit.js"></script>
+<script>
+const K=window.KIT,P=K.posts,BY=Object.fromEntries(P.map(p=>[p.slug,p]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const mon=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const langAttr=p=>p.lang==='nl'?' lang="nl"':'';
+const newer=p=>P[P.indexOf(p)-1],older=p=>P[P.indexOf(p)+1];
+
+// Every state between the kit's V.1 (t=0) and its V.674 (t=1): stray unit segments go, missing edges arrive.
+const MARK=(()=>{const a=[],b=[];
+ K.v1.H.forEach(([y,s,e])=>{for(let x=s;x<e;x++)a.push('H'+x+','+y)});K.v1.V.forEach(([x,s,e])=>{for(let y=s;y<e;y++)a.push('V'+x+','+y)});
+ for(let i=0;i<6;i++)b.push('H'+i+',0','H'+i+',6','V0,'+i,'V6,'+i);
+ let r=674;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const steps=[...a.filter(s=>!b.includes(s)).map(s=>['-',s]),...b.filter(s=>!a.includes(s)).map(s=>['+',s])].map(s=>[rnd(),s]).sort((x,y)=>x[0]-y[0]).map(s=>s[1]);
+ const d=s=>{const [x,y]=s.slice(1).split(',').map(Number);return s[0]==='H'?[x,y,x+1,y]:[x,y,x,y+1]};
+ return {steps,at(t){const set=new Set(a),n=Math.round(Math.max(0,Math.min(1,t))*steps.length);for(const [o,s] of steps.slice(0,n))o==='-'?set.delete(s):set.add(s);return [...set].map(d)},
+  path(t){return t<=0?K.v1Path():t>=1?K.v674Path:this.at(t).map(([x,y,u,v])=>`M${x} ${y}L${u} ${v}`).join('')}}})();
+
+// Clean up an article's HTML: unique heading ids, working links, labelled code.
+function prep(html,post){const el=document.createElement('div');el.className='prose';el.lang=post.lang;el.innerHTML=html;
+ const seen={},toc=[];
+ $$('h2,h3,h4',el).forEach(h=>{let id=h.id||'s-'+toc.length;if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;h.id=id;toc.push({id,level:+h.tagName[1],text:h.textContent,el:h})});
+ $$('a[href]',el).forEach(a=>{const h=a.getAttribute('href');
+  if(h[0]==='#'){const k=h.slice(1);if(BY[k])return;if($('#'+CSS.escape(k),el))a.setAttribute('href','#'+post.slug+'/'+k);else a.replaceWith(...a.childNodes)}
+  else{if(h[0]==='/')a.href='https://wouteronarchitecture.com'+h;a.rel='noopener';a.target='_blank'}});
+ $$('.table',el).forEach(t=>{t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-label','Table')});
+ $$('.code',el).forEach(c=>$('pre',c)?.setAttribute('aria-label','Code: '+c.dataset.lang));
+ $$('pre.mermaid-src',el).forEach(m=>{m.tabIndex=0;m.setAttribute('aria-label','Diagram source, Mermaid')});
+ return {el,toc}}
+
+// Router. '#slug' or '#slug/heading' is an article; anything else is home (optionally scrolled to that id).
+let route={},seenHome=0,byLink=false,token=0;
+document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){byLink=true;setTimeout(()=>byLink=false,400)}});
+addEventListener('scroll',()=>{if(route.view==='home')seenHome=scrollY},{passive:true});
+async function go(D){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+ const [slug,anchor]=h.split('/'),post=BY[slug],my=++token,clicked=byLink;
+ const to=id=>{const t=id&&document.getElementById(id);if(t){t.scrollIntoView();if(!t.hasAttribute('tabindex'))t.tabIndex=-1;t.focus({preventScroll:true})}return !!t};
+ if(post&&route.slug===slug){if(!to(anchor))(D.top||(()=>scrollTo(0,0)))();return}
+ if(post){let html;try{html=await K.load(slug)}catch{html='<p>This post could not be loaded. Go back and try again.</p>'}
+  if(my!==token)return;const was=route;route={view:'article',slug};document.title=post.title+' · '+K.site.title;
+  D.article(post,prep(html,post),was);(D.top||(()=>scrollTo(0,0)))();
+  if(anchor)to(anchor);else if(was.view)$('#title')?.focus({preventScroll:true})}
+ else{const was=route.view,y=seenHome;route={view:'home',hash:h};document.title=K.site.title+' · '+K.site.slogan;
+  D.home(h,was);if(!to(h)&&was)scrollTo(0,clicked?0:y)}}
+const boot=D=>{addEventListener('hashchange',()=>go(D));go(D)};
+
+$('#logo').innerHTML=K.mark('v674',.9);$('#sl').textContent=K.site.slogan;
+for(const [i,u] of [['#gh','github'],['#gh2','github'],['#li','linkedin'],['#li2','linkedin']]){$(i).href=K.site[u];$(i).rel='me noopener';$(i).target='_blank'}
+const svg=(t,s=.2)=>`<svg viewBox="-.12 -.12 6.24 6.24" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="square" aria-hidden="true"><path d="${MARK.path(t)}"/></svg>`;
+
+// The field warms up as posts disappear
+const RAMP=['#fafaf4','#fff6d9','#ffe9a3','#ffdd73','#ffc83a','#ffaf01','#ff6a3d'].map(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)));
+const tint=t=>{const x=Math.max(0,Math.min(1,t))*(RAMP.length-1),i=Math.min(RAMP.length-2,Math.floor(x)),f=x-i;return `rgb(${RAMP[i].map((c,k)=>Math.round(c+(RAMP[i+1][k]-c)*f))})`};
+const HEAD={people:'#ffdd73',net:'#ffaf01',architecture:'#ff8204',projects:'#ff6a3d',ideas:'#ffcfa8'};
+let topic='',keep=9;
+
+function home(){
+ $('#main').innerHTML=`<div class="home" id="posts"><section class="field" aria-label="Posts"><ul class="titles"></ul></section>
+ <section class="console" aria-label="Reduce the list">
+  <div class="top"><h1>${K.site.slogan}</h1><div class="topics" role="group" aria-label="Topic"><button data-t="">All</button>${Object.entries(K.topics).map(([k,v])=>`<button data-t="${k}">${esc(v)}</button>`).join('')}</div></div>
+  <div class="rail"><button class="end v1" aria-label="V.1: show every post">${K.mark('v1',.2)}<span><b>V.1</b><small>everything</small></span></button>
+   <div class="track"><input type="range" min="0" step="1" aria-label="How much to leave out"><div class="handle"></div></div>
+   <button class="end v674" aria-label="V.674: show one post">${K.mark('v674',.2)}<span><b>V.674</b><small>one thing</small></span></button></div>
+  <p class="status"><span id="status" aria-live="polite"></span></p></section></div>
+ <section class="about" id="about"><h2>About</h2><div>${K.site.about.map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`;
+ const ul=$('.titles'),range=$('.track input'),H=$('.home'),field=$('.field'),say=$('#status');
+ let list=[];
+ const summary=()=>list.length===keep?`All ${keep} posts${topic?' on '+K.topics[topic]:''}. Drag right to take some away.`:keep===1?`One post left, the newest${topic?' on '+K.topics[topic]:''}. ${list.length-1} taken away.`:`The ${keep} newest of ${list.length}${topic?' on '+K.topics[topic]:''}. Drag right for less, left for more.`;
+ const setTopic=()=>{list=P.filter(p=>!topic||p.topic===topic);keep=Math.min(keep,list.length);
+  ul.innerHTML=list.map(p=>`<li${langAttr(p)}><a href="#${p.slug}" data-s="${p.slug}">${p.titleHtml.replace(/(\S+)$/,'<span class="nw">$1</span>')}<span class="sub">${esc(p.subtitle)}</span></a> </li>`).join('');range.max=list.length-1;range.value=list.length-keep;
+  $$('.topics button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===topic));draw()};
+ const draw=()=>{const t=list.length>1?(list.length-keep)/(list.length-1):1;
+  [...ul.children].forEach((li,i)=>{li.hidden=i>=keep;li.className=i===keep-1?'last':''});
+  H.classList.toggle('few',keep<=3);const c=tint(t);H.style.setProperty('--field',c);
+  $('.track').style.setProperty('--t',t);$('.handle').innerHTML=svg(t,.24);range.setAttribute('aria-valuetext',`${keep} of ${list.length} posts shown`);say.textContent=summary();fit()};
+ const fit=()=>{const small=innerWidth<=800,pad=small?28:32;
+  if(small){const want=keep<=3?34:keep<=6?27:keep<=14?22:18;ul.style.fontSize=want+'px';return}
+  const max=field.clientHeight-pad;let lo=16,hi=230;for(let i=0;i<13;i++){const m=(lo+hi)/2;ul.style.fontSize=m+'px';(ul.offsetHeight<=max&&ul.scrollWidth<=ul.clientWidth)?lo=m:hi=m}ul.style.fontSize=lo+'px'};
+ range.oninput=()=>{keep=list.length-range.value;draw()};
+ $('.v1').onclick=()=>{keep=list.length;range.value=0;draw()};$('.v674').onclick=()=>{keep=1;range.value=range.max;draw()};
+ $$('.topics button').forEach(b=>b.onclick=()=>{topic=b.dataset.t;setTopic()});
+ const peek=e=>{const p=BY[e.target.closest('a')?.dataset.s];say.textContent=p?`${day(p.date)}  /  ${p.minutes} min  /  ${p.subtitle}`:summary()};
+ ul.onmouseover=peek;ul.onfocusin=peek;ul.onmouseleave=()=>say.textContent=summary();ul.addEventListener('focusout',()=>say.textContent=summary());
+ window.onresize=()=>{if(route.view==='home')fit()};document.fonts?.ready.then(()=>{if(ul.isConnected)fit()});
+ setTopic();
+}
+
+// "First sentence of each paragraph" and "headings only", made from the article itself
+const first=(s,lang)=>{s=s.replace(/\s+/g,' ').trim();try{let out='';for(const x of new Intl.Segmenter(lang,{granularity:'sentence'}).segment(s)){out+=x.segment;if(out.length>24&&!/(\s\.|\b(vs|e\.g|i\.e|etc|bv|Dr)\.)\s*$/i.test(out))break}return out.trim()}catch{return s.split(/(?<=[.!?])\s/)[0]}};
+function article(p,{el,toc}){
+ const skim=document.createElement('div');skim.className='skim';skim.lang=p.lang;let words=0,hw=0;
+ const top=toc.length?Math.min(...toc.map(t=>t.level)):2;
+ [...el.children].forEach(n=>{if(/^H[2-4]$/.test(n.tagName)){skim.insertAdjacentHTML('beforeend',`<h2 class="l${n.tagName[1]-top+2}"><a href="#${p.slug}/${n.id}">${n.innerHTML}</a></h2>`);hw+=n.textContent.split(/\s+/).length}
+  else if(n.tagName==='P'&&n.textContent.trim().length>40&&!n.className&&!$('.video',n)){const q=document.createElement('p');q.textContent=first(n.textContent,p.lang);words+=q.textContent.split(/\s+/).length;skim.append(q)}});
+ const pace=p.words/p.minutes,mins=w=>w/pace<1?'under a minute':Math.round(w/pace)+' min';
+ $('#main').innerHTML=`<article lang="${p.lang}"><header class="head" style="--field:${HEAD[p.topic]}"><h1 id="title" tabindex="-1"${p.title.length>48?' class="long"':''}>${p.titleHtml}</h1><p class="sub">${esc(p.subtitle)}</p><p class="meta" lang="en"><time datetime="${p.date}">${day(p.date)}</time><span>${p.minutes} min read</span><span>${esc(K.topics[p.topic])}</span></p></header>
+ <div class="read"></div></article>
+ <fieldset class="depth"><legend class="sr">How much of this post to show</legend><p>${K.site.slogan}</p>
+ ${[['all','Everything',0,p.minutes+' min'],['sent','First sentences',.55,mins(words+hw)],['heads','Headings',1,mins(hw)]].map(([v,l,t,m],i)=>`<label>${i===2?svg(1,.5):svg(t,.42)}<span>${l}<small>${v==='heads'&&toc.length<2?'none in this post':m}</small></span><input type="radio" name="d" value="${v}"${i?'':' checked'}${v==='heads'&&toc.length<2?' disabled':''}></label>`).join('')}</fieldset>
+ <nav class="pair" aria-label="More posts">${[['Newer',newer(p)],['Older',older(p)]].map(([l,q])=>q?`<a href="#${q.slug}"${langAttr(q)}><span lang="en">${l}</span>${q.titleHtml}</a>`:`<a href="#posts"><span>${l}</span>That was the ${l==='Newer'?'newest':'oldest'} one. All posts</a>`).join('')}</nav>`;
+ const box=$('.read');box.append(el);
+ const mode=(v,keepPos)=>{box.replaceChildren(v==='all'?el:skim);skim.classList.toggle('heads',v==='heads');$$('p',skim).forEach(x=>x.hidden=v==='heads');if(!keepPos&&box.getBoundingClientRect().top<0)scrollTo(0,box.offsetTop-52)};
+ $$('.depth input').forEach(r=>r.onchange=()=>mode(r.value));
+ skim.onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('.depth input').checked=true;mode('all',1);document.getElementById(a.getAttribute('href').split('/')[1])?.scrollIntoView()};
+}
+boot({home,article});
+</script>
+</body>
+</html>

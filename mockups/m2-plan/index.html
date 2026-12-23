@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Space+Mono:wght@400;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+a{color:inherit}button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
+svg{display:block}s{text-decoration-thickness:.055em}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus,var(--accent));outline-offset:2px}
+#title:focus,[tabindex="-1"]:focus{outline:none}
+.skip{position:fixed;left:8px;top:-80px;z-index:99;background:var(--ink);color:var(--paper);padding:12px 18px}.skip:focus{top:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.prose{font-size:var(--fs,18px);line-height:1.62;overflow-wrap:break-word;hanging-punctuation:first}
+.prose>*{max-width:var(--measure,35em);margin-block:0 1.15em}
+.prose>*:last-child{margin-bottom:0}
+.prose h2,.prose h3,.prose h4{font-family:var(--display,var(--sans));font-weight:var(--dw,600);line-height:1.12;letter-spacing:-.025em;text-wrap:balance;scroll-margin-top:var(--off,80px)}
+.prose h2{font-size:1.85em;margin-block:1.9em .6em}.prose h3{font-size:1.4em;margin-block:1.7em .5em}.prose h4{font-size:1.12em;margin-block:1.5em .4em;letter-spacing:-.01em}
+.prose>:is(h2,h3,h4):first-child{margin-top:0}
+.prose a{text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--accent);transition:background .15s}
+.prose a:hover{background:var(--hover,var(--accent));color:var(--hover-ink,var(--ink));text-decoration-color:currentColor}
+.prose ul,.prose ol{padding-left:1.35em}.prose li{margin-block:.35em}.prose li>p{margin-bottom:.4em}.prose li::marker{color:var(--marker,var(--accent))}
+.prose ul{list-style:square}
+.prose blockquote{margin-inline:0;padding:.2em 0 .2em 1.2em;border-left:6px solid var(--accent)}.prose blockquote p+p{margin-top:.8em}
+.prose img{display:block;max-width:100%;height:auto;max-height:640px;width:auto;background:#fff}
+.prose hr{border:0;height:1px;background:var(--line);margin-block:2.4em}
+.prose code{font-variant-ligatures:none;font-family:var(--mono);font-size:max(13px,.86em);background:var(--chip);padding:.1em .3em;overflow-wrap:anywhere}
+.prose .code,.prose .table,.prose .mermaid-src{max-width:var(--wide,var(--measure,35em));margin-block:1.6em}
+.prose pre{margin:0;overflow-x:auto;font:400 14px/1.6 var(--mono);font-variant-ligatures:none;tab-size:4}
+.prose pre code{font-size:inherit;background:none;padding:0;overflow-wrap:normal}
+.prose .code,.prose .mermaid-src{background:var(--sh-background);color:var(--sh-foreground);border:var(--codeborder,0)}
+.prose .code pre{padding:20px 22px 22px}
+.prose .code::before,.prose .mermaid-src::before{content:attr(data-lang);display:block;font:400 13px/1 var(--mono);padding:12px 22px;border-bottom:1px solid var(--codeline);color:var(--sh-token-comment)}
+.prose .mermaid-src::before{content:'diagram source, mermaid';margin:0 0 18px;position:sticky;left:0}
+.prose .mermaid-src code{display:block;padding:0 22px 22px;width:max-content}
+.prose .table{overflow-x:auto;border:1px solid var(--line)}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.prose th,.prose td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);min-width:9.5em}
+.prose td+td,.prose th+th{border-left:1px solid var(--line)}.prose tr:last-child td{border-bottom:0}
+.prose th{font-weight:600;background:var(--chip)}.prose td code{white-space:normal}
+.prose .video{display:block;padding:20px 22px;border:1px solid var(--line);text-decoration:none;background:var(--chip)}
+.prose .video span{display:block;font:400 13px/1.3 var(--mono);margin-bottom:8px}.prose .video span::before{content:'▶  '}.prose .video strong{font-weight:600}
+.prose .embed{padding:44px 22px;border:1px dashed var(--dash,var(--ink));font:400 14px/1.5 var(--mono);text-align:center}
+@media(max-width:600px){.prose{--fs:17px}.prose h2{font-size:1.6em}.prose .code pre{padding:16px}.prose pre{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.noprint{display:none}}
+:root{--paper:#fafaf4;--ink:#101013;--line:#d9d7cb;--accent:#fa500f;--chip:#efede1;--sans:'Instrument Sans',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;--focus:#101013;--hover:#ffdd73;--wall:9px;--off:24px;
+ --net:#ffcf45;--architecture:#ff9a3d;--people:#a9d3ff;--projects:#8fe3bd;--ideas:#ffb3a0;
+ --sh-background:#f2f1e8;--sh-foreground:#1a1a1e;--codeline:#d9d7cb;--codeborder:1px solid #d9d7cb;--sh-token-comment:#67655c;--sh-token-constant:#8a4b00;--sh-token-function:#0b55a8;--sh-token-keyword:#c02f00;--sh-token-punctuation:#4a4943;--sh-token-string:#0a6b45;--sh-token-string-expression:#0a6b45}
+.bar{display:flex;border-bottom:1px solid var(--ink);min-height:52px;align-items:stretch}
+.bar a{display:flex;align-items:center;padding:0 20px;text-decoration:none;font-weight:500;letter-spacing:-.02em;border-left:1px solid var(--ink)}
+.bar a:first-child{border-left:0;font-size:19px;font-weight:600;flex:1}.bar a:hover{background:var(--ink);color:var(--paper)}
+
+/* Home: V.1 is the map, V.674 is the reading glass */
+.site{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,27.5vw)}
+.drawing{padding:20px 34px 34px 20px;position:relative}
+.axis{position:absolute;font:400 13px/1 var(--mono)}
+.gridwrap{display:grid;grid-template-columns:22px minmax(0,1fr);grid-template-rows:22px auto}
+.cols,.rows{display:grid;font:400 13px/1 var(--mono);color:#55534b}
+.cols{grid-column:2;grid-template-columns:repeat(6,1fr);text-align:center}.rows{grid-row:2;grid-template-rows:repeat(6,1fr);align-items:center}
+.plan{position:relative;grid-column:2}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr}
+.cell{display:flex;flex-direction:column;background:var(--c)}
+.cell a{flex:1;display:block;padding:14px 11px 12px 14px;text-decoration:none;font-weight:500;font-size:14.5px;line-height:1.17;letter-spacing:-.02em;overflow-wrap:break-word;min-height:88px;hyphens:auto}
+.cell a+a{border-top:1px solid #10101355}
+.cell a b{display:none}
+.cell a:hover,.cell a.on{background:var(--ink);color:var(--paper)}
+.cell a:focus-visible{outline-offset:-7px;z-index:1}
+.walls{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.dim .cell a:not(.hit){background:var(--paper);color:#6d6b62}
+
+.side{border-left:1px solid var(--ink)}
+.stick{position:sticky;top:0;padding:20px 24px 12px;height:calc(100dvh - 53px);min-height:680px;display:flex;flex-direction:column}
+.stick h1{font-size:clamp(38px,3.7vw,60px);line-height:.96;letter-spacing:-.042em;font-weight:500;padding-bottom:26px;text-wrap:balance}
+.v1lab{padding-left:22px}.lab{display:flex;justify-content:space-between;font:400 14px/1 var(--mono);height:22px}
+.room{aspect-ratio:1;border:var(--wall) solid var(--ink);background:var(--c,var(--paper));padding:18px;display:flex;flex-direction:column;overflow:hidden}
+.room h2{font-size:clamp(21px,1.95vw,30px);line-height:1.04;letter-spacing:-.035em;font-weight:600;overflow-wrap:break-word}
+.room p{font-size:15px;line-height:1.35;margin-top:10px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.room .m{margin-top:auto;padding-top:10px;font:400 13px/1.4 var(--mono);display:block}
+.room .go{display:none}
+.key{list-style:none;padding:0;margin-top:auto;border-top:1px solid var(--ink)}
+.key button{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;border-bottom:1px solid var(--line);text-align:left;font-weight:500;letter-spacing:-.015em}
+.key li:last-child button{border-bottom:0}
+.key i{width:18px;height:18px;background:var(--c);border:2px solid var(--ink)}.key small{margin-left:auto;font:400 14px/1 var(--mono)}
+.key button:hover{background:var(--chip)}.key button[aria-pressed=true]{background:var(--ink);color:var(--paper);padding-inline:10px}.key button[aria-pressed=true] i{border-color:var(--paper)}
+
+.sched{border-top:var(--wall) solid var(--ink);padding:0;display:grid;grid-template-columns:repeat(5,1fr)}
+.sched h2.h{grid-column:1/-1;font-size:clamp(30px,3.7vw,56px);letter-spacing:-.05em;font-weight:500;line-height:1;padding:26px 20px 30px;border-bottom:1px solid var(--ink)}
+.sched section+section{border-left:1px solid var(--ink)}
+.sched h3{background:var(--c);padding:14px 16px;font-size:18px;letter-spacing:-.03em;font-weight:600;border-bottom:1px solid var(--ink)}
+.sched ul{list-style:none;padding:0}.sched li a{display:grid;grid-template-columns:34px 1fr;padding:11px 16px;min-height:44px;font-size:15px;line-height:1.3;letter-spacing:-.01em;text-decoration:none;border-bottom:1px solid var(--line)}
+.sched i{font-style:normal}.nn{display:none}.sched li a:hover{background:var(--ink);color:var(--paper)}.sched li span{font:400 13px/1.5 var(--mono)}
+.about{border-top:1px solid var(--ink);display:grid;grid-template-columns:2fr 3fr}
+.about h2{font-size:clamp(30px,3.7vw,56px);letter-spacing:-.05em;font-weight:500;line-height:1;padding:26px 20px}
+.about div{border-left:1px solid var(--ink);padding:28px 24px 64px;font-size:21px;line-height:1.45;letter-spacing:-.015em}.about p{max-width:32em}.about p+p{margin-top:1em}
+/* Title block, as on a drawing */
+footer{border-top:var(--wall) solid var(--ink);display:grid;grid-template-columns:2fr 3fr 1fr 1fr;font-weight:500;letter-spacing:-.02em}
+footer>*{padding:20px;min-height:64px;text-decoration:none}footer>*+*{border-left:1px solid var(--ink)}footer a:hover{background:var(--accent)}
+
+/* Article: a sheet with the plan pinned to it */
+.sheet{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,46rem) minmax(230px,1.15fr);align-items:stretch}
+.head{grid-column:1/-1;background:var(--c);border-bottom:var(--wall) solid var(--ink);display:grid;grid-template-columns:subgrid}
+.head .in{grid-column:2/-1;padding:44px 40px 40px}
+.head .no{padding:46px 20px;font:400 15px/1.5 var(--mono)}.head .no b{display:block;font:500 clamp(60px,7.4vw,116px)/.8 var(--sans);letter-spacing:-.06em;margin-bottom:22px}
+.head h1{font-size:clamp(34px,4.7vw,74px);line-height:1;letter-spacing:-.048em;font-weight:500;text-wrap:balance;overflow-wrap:break-word;max-width:15em}
+.head .in p{font-size:clamp(18px,1.6vw,23px);line-height:1.38;margin-top:20px;max-width:34em;letter-spacing:-.01em}
+.facts{border-right:1px solid var(--ink)}.facts dl{margin:0}.facts dl div{padding:14px 20px;border-bottom:1px solid var(--line)}
+.facts dt{font:400 13px/1.4 var(--mono);color:#55534b}.facts dd{margin:2px 0 0;font-weight:500;letter-spacing:-.015em}
+.toc{position:sticky;top:0;max-height:100vh;overflow:auto;padding:18px 20px 30px}.toc h2{font:400 13px/1.4 var(--mono);color:#55534b;margin-bottom:6px}
+.toc a{display:block;padding:7px 0;font-size:15px;line-height:1.28;text-decoration:none;letter-spacing:-.01em}.toc a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.toc a.now{font-weight:700}
+.body{padding:46px 40px 80px}.body .prose{--measure:36em;--wide:100%}
+.pinned{border-left:1px solid var(--ink)}.pinned>div{position:sticky;top:0;padding:24px 20px;max-height:100vh;overflow:auto}
+.pinned h2{font-size:17px;letter-spacing:-.02em;font-weight:600;margin:24px 0 4px}.pinned h2:first-child{margin-top:0}
+.mini{display:block;position:relative;max-width:250px;margin-top:14px}.mini .cells{aspect-ratio:1}.mini .cell{background:none}.mini .cell.me{background:var(--c)}
+.pinned li a{display:grid;grid-template-columns:34px 1fr;padding:9px 0;min-height:44px;font-size:15px;line-height:1.28;border-bottom:1px solid var(--line);text-decoration:none}.pinned ul{list-style:none;padding:0}.pinned li a:hover{background:var(--ink);color:var(--paper)}.pinned li span{font:400 13px/1.5 var(--mono)}
+.pair{border-top:var(--wall) solid var(--ink);display:grid;grid-template-columns:1fr 1fr}
+.pair a{background:var(--c,var(--chip));padding:22px 20px 44px;text-decoration:none;font-size:clamp(20px,2.3vw,34px);line-height:1.06;letter-spacing:-.04em;font-weight:500;text-wrap:balance}.pair a+a{border-left:var(--wall) solid var(--ink)}.pair a:hover{background:var(--ink);color:var(--paper)}
+.pair span{display:block;font:400 14px/1 var(--mono);letter-spacing:0;margin-bottom:24px}
+
+@media(max-width:1160px),(pointer:coarse){.toc a{padding:12px 0}}
+@media(max-width:1160px){
+ .sheet{grid-template-columns:200px minmax(0,1fr)}.pinned{grid-column:1/-1;border-left:0;border-top:1px solid var(--ink)}.pinned>div{position:static;max-height:none;display:grid;grid-template-columns:250px 1fr;gap:0 40px}.pinned h2{grid-column:2}.pinned h2:first-child{grid-column:1}.mini{grid-column:1;grid-row:2/4}.pinned ul{grid-column:2}
+}
+@media(max-width:1100px){
+ .site{display:flex;flex-direction:column}.side{display:contents}
+ .stick{display:contents}
+ .stick h1{order:0;padding:20px 20px 18px;font-size:clamp(33px,8.4vw,64px);border-bottom:1px solid var(--ink)}
+ .side .lab{display:none}.v1lab{padding:0}
+ .room{order:1;position:sticky;top:0;z-index:6;aspect-ratio:auto;height:150px;margin:14px 14px 0;padding:11px 13px;box-shadow:0 0 0 14px var(--paper)}
+ .room h2{font-size:clamp(18px,4.6vw,24px);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.room p{display:none}.room .m{display:flex;justify-content:space-between;align-items:center}.room .go{display:flex;align-items:center;min-height:44px;margin:-14px -13px -11px 0;padding:0 16px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:15px}
+ .drawing{order:2;padding:26px 14px 20px}.gridwrap{grid-template-columns:0 1fr;grid-template-rows:0 auto}.cols,.rows{visibility:hidden}
+ .key{order:3;margin:0;padding:0 14px}
+ .cell a{display:grid;place-content:center;text-align:center;padding:0;font-size:0;line-height:0;min-height:46px}.cell a>:not(b){display:none}.cell a b{display:block;font:400 15px/1 var(--mono)}
+ .ad{display:none}.nn{display:inline}.sched{grid-template-columns:1fr 1fr}.sched section+section{border-left:0}.sched section:nth-of-type(even){border-left:1px solid var(--ink)}
+}
+@media(max-width:700px){
+ :root{--wall:6px}
+ .sheet{display:block}.head{display:block}.head .no{padding:20px 18px 0;display:flex;align-items:end;gap:14px}.head .no b{margin:0;font-size:58px}.head .in{padding:20px 18px 26px}
+ .facts{border:0}.facts dl{display:grid;grid-template-columns:1fr 1fr}.facts dl div{padding:11px 18px}.facts dl div:nth-child(even){border-left:1px solid var(--line)}.toc{display:none}
+ .body{padding:34px 18px 56px}.pinned>div{display:block;padding:20px 18px}
+ .pair{grid-template-columns:1fr}.pair a+a{border-left:0;border-top:var(--wall) solid var(--ink)}
+ .sched{display:block}.sched section:nth-of-type(even){border-left:0}
+ .about{display:block}.about div{border:0;padding:0 20px 44px;font-size:19px}
+ footer{grid-template-columns:1fr 1fr}footer>*{padding:16px 18px}footer>:nth-child(3){border-left:0}footer>:nth-child(n+3){border-top:1px solid var(--ink)}
+ .bar .ext{display:none}.bar a{padding:0 14px}.bar a:first-child{font-size:17px;white-space:nowrap}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#posts">Skip to the posts</a>
+<header class="bar"><a href="#">Wouter on Architecture</a><a href="#index">Index</a><a href="#about">About</a><a class="ext gh">GitHub</a><a class="ext li">LinkedIn</a></header>
+<main id="main"></main>
+<footer><span>Wouter on Architecture</span><span id="sl"></span><a class="gh">GitHub</a><a class="li">LinkedIn</a></footer>
+<script src="../kit/kit.js"></script>
+<script>
+const K=window.KIT,P=K.posts,BY=Object.fromEntries(P.map(p=>[p.slug,p]));
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const mon=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{month:'short',year:'numeric'});
+const langAttr=p=>p.lang==='nl'?' lang="nl"':'';
+const newer=p=>P[P.indexOf(p)-1],older=p=>P[P.indexOf(p)+1];
+
+// Every state between the kit's V.1 (t=0) and its V.674 (t=1): stray unit segments go, missing edges arrive.
+const MARK=(()=>{const a=[],b=[];
+ K.v1.H.forEach(([y,s,e])=>{for(let x=s;x<e;x++)a.push('H'+x+','+y)});K.v1.V.forEach(([x,s,e])=>{for(let y=s;y<e;y++)a.push('V'+x+','+y)});
+ for(let i=0;i<6;i++)b.push('H'+i+',0','H'+i+',6','V0,'+i,'V6,'+i);
+ let r=674;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+ const steps=[...a.filter(s=>!b.includes(s)).map(s=>['-',s]),...b.filter(s=>!a.includes(s)).map(s=>['+',s])].map(s=>[rnd(),s]).sort((x,y)=>x[0]-y[0]).map(s=>s[1]);
+ const d=s=>{const [x,y]=s.slice(1).split(',').map(Number);return s[0]==='H'?[x,y,x+1,y]:[x,y,x,y+1]};
+ return {steps,at(t){const set=new Set(a),n=Math.round(Math.max(0,Math.min(1,t))*steps.length);for(const [o,s] of steps.slice(0,n))o==='-'?set.delete(s):set.add(s);return [...set].map(d)},
+  path(t){return t<=0?K.v1Path():t>=1?K.v674Path:this.at(t).map(([x,y,u,v])=>`M${x} ${y}L${u} ${v}`).join('')}}})();
+
+// Clean up an article's HTML: unique heading ids, working links, labelled code.
+function prep(html,post){const el=document.createElement('div');el.className='prose';el.lang=post.lang;el.innerHTML=html;
+ const seen={},toc=[];
+ $$('h2,h3,h4',el).forEach(h=>{let id=h.id||'s-'+toc.length;if(seen[id])id+='-'+(++seen[id]);else seen[id]=1;h.id=id;toc.push({id,level:+h.tagName[1],text:h.textContent,el:h})});
+ $$('a[href]',el).forEach(a=>{const h=a.getAttribute('href');
+  if(h[0]==='#'){const k=h.slice(1);if(BY[k])return;if($('#'+CSS.escape(k),el))a.setAttribute('href','#'+post.slug+'/'+k);else a.replaceWith(...a.childNodes)}
+  else{if(h[0]==='/')a.href='https://wouteronarchitecture.com'+h;a.rel='noopener';a.target='_blank'}});
+ $$('.table',el).forEach(t=>{t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-label','Table')});
+ $$('.code',el).forEach(c=>$('pre',c)?.setAttribute('aria-label','Code: '+c.dataset.lang));
+ $$('pre.mermaid-src',el).forEach(m=>{m.tabIndex=0;m.setAttribute('aria-label','Diagram source, Mermaid')});
+ return {el,toc}}
+
+// Router. '#slug' or '#slug/heading' is an article; anything else is home (optionally scrolled to that id).
+let route={},seenHome=0,byLink=false,token=0;
+document.addEventListener('click',e=>{if(e.target.closest?.('a[href^="#"]')){byLink=true;setTimeout(()=>byLink=false,400)}});
+addEventListener('scroll',()=>{if(route.view==='home')seenHome=scrollY},{passive:true});
+async function go(D){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch{}
+ const [slug,anchor]=h.split('/'),post=BY[slug],my=++token,clicked=byLink;
+ const to=id=>{const t=id&&document.getElementById(id);if(t){t.scrollIntoView();if(!t.hasAttribute('tabindex'))t.tabIndex=-1;t.focus({preventScroll:true})}return !!t};
+ if(post&&route.slug===slug){if(!to(anchor))(D.top||(()=>scrollTo(0,0)))();return}
+ if(post){let html;try{html=await K.load(slug)}catch{html='<p>This post could not be loaded. Go back and try again.</p>'}
+  if(my!==token)return;const was=route;route={view:'article',slug};document.title=post.title+' · '+K.site.title;
+  D.article(post,prep(html,post),was);(D.top||(()=>scrollTo(0,0)))();
+  if(anchor)to(anchor);else if(was.view)$('#title')?.focus({preventScroll:true})}
+ else{const was=route.view,y=seenHome;route={view:'home',hash:h};document.title=K.site.title+' · '+K.site.slogan;
+  D.home(h,was);if(!to(h)&&was)scrollTo(0,clicked?0:y)}}
+const boot=D=>{addEventListener('hashchange',()=>go(D));go(D)};
+
+$('#sl').textContent=K.site.slogan;$$('.gh').forEach(a=>a.href=K.site.github);$$('.li').forEach(a=>a.href=K.site.linkedin);$$('.gh,.li').forEach(a=>{a.rel='me noopener';a.target='_blank'});
+
+// The 36 cells of the tangle, handed out so that every enclosed room belongs to one topic
+const WING=['NNIIPP','NNIIPP','NNIIPP','NNAAAP','NNAAJJ','NNAAJJ'].map(r=>[...r].map(c=>({N:'net',I:'ideas',P:'people',A:'architecture',J:'projects'}[c])));
+const CELLS=[];for(let y=0;y<6;y++)for(let x=0;x<6;x++)CELLS.push({x,y,topic:WING[y][x],posts:[],addr:'ABCDEF'[x]+(y+1)});
+const WHERE={};
+for(const t in K.topics){const cs=CELLS.filter(c=>c.topic===t),ps=P.filter(p=>p.topic===t),extra=ps.length-cs.length;
+ // the shortest titles share a cell with their chronological neighbour
+ const cost=ps.map((p,i)=>i<ps.length-1?Math.max(p.title.length,ps[i+1].title.length)+(p.title.length+ps[i+1].title.length)/9:1e9),join=new Set();
+ cost.map((c,i)=>[c,i]).sort((a,b)=>a[0]-b[0]).forEach(([,i])=>{if(join.size<extra&&!join.has(i-1)&&!join.has(i+1))join.add(i)});
+ let k=0;for(let i=0;i<ps.length;i++){const c=cs[k++];c.posts=join.has(i)?[ps[i],ps[++i]]:[ps[i]];c.posts.forEach(p=>WHERE[p.slug]=c)}}
+const col=t=>`--c:var(--${t})`;
+const walls=(w,s)=>`<svg class="walls" viewBox="0 0 6 6" preserveAspectRatio="none" fill="none" stroke="#101013" stroke-linecap="square" stroke-width="${s}" role="img" aria-label="V.1, the tangle, as a floor plan"><path vector-effect="non-scaling-stroke" d="${w}"/></svg>`;
+let pick='',shown=P[0].slug;
+
+function home(){
+ $('#main').innerHTML=`<div class="site" id="posts">
+ <section class="drawing" aria-label="V.1: every post on one plan"><p class="lab v1lab"><span>V.1</span><span>all 47 posts</span></p><div class="gridwrap"><div class="cols" aria-hidden="true">${[...'ABCDEF'].map(c=>`<span>${c}</span>`).join('')}</div><div class="rows" aria-hidden="true">${[1,2,3,4,5,6].map(c=>`<span>${c}</span>`).join('')}</div>
+  <div class="plan"><div class="cells">${CELLS.map(c=>`<div class="cell" style="${col(c.topic)}">${c.posts.map(p=>`<a href="#${p.slug}" data-s="${p.slug}" aria-label="${esc(p.title)}"${langAttr(p)}>${p.titleHtml}<b aria-hidden="true">${p.n}</b></a>`).join('')}</div>`).join('')}</div>${walls(K.v1Path(),9)}</div></div></section>
+ <aside class="side"><div class="stick"><h1>${K.site.slogan}</h1><p class="lab"><span>V.674</span><span id="lab"></span></p><div class="room" aria-live="polite"></div>
+  <ul class="key" aria-label="Rooms by topic">${Object.entries(K.topics).map(([k,v])=>`<li><button data-t="${k}" style="${col(k)}"><i></i>${esc(v)}<small>${P.filter(p=>p.topic===k).length}</small></button></li>`).join('')}</ul></div></aside></div>
+ <section class="sched" id="index"><h2 class="h">Every room, by topic</h2>${Object.entries(K.topics).map(([k,v])=>`<section><h3 style="${col(k)}">${esc(v)}</h3><ul>${P.filter(p=>p.topic===k).map(p=>`<li><a href="#${p.slug}"${langAttr(p)}><span><i class="ad">${WHERE[p.slug].addr}</i><i class="nn">${p.n}</i></span>${p.titleHtml.includes('<')?`<em style="font-style:normal">${p.titleHtml}</em>`:p.titleHtml}</a></li>`).join('')}</ul></section>`).join('')}</section>
+ <section class="about" id="about"><h2>About</h2><div>${K.site.about.map(p=>`<p>${esc(p)}</p>`).join('')}</div></section>`;
+ const room=$('.room'),small=matchMedia('(max-width:1100px)');
+ const show=s=>{shown=s;const p=BY[s];room.style=col(p.topic);$('#lab').textContent=WHERE[s].addr;
+  room.innerHTML=`<h2${langAttr(p)}>${p.titleHtml}</h2><p${langAttr(p)}>${esc(p.subtitle)}</p><span class="m"><span>${day(p.date)}, ${p.minutes} min</span><a class="go" href="#${s}">Open</a></span>`;
+  $$('.cell a').forEach(a=>a.classList.toggle('on',a.dataset.s===s))};
+ const wing=$('.cells');
+ wing.onmouseover=e=>{const a=e.target.closest('a');if(a&&!small.matches)show(a.dataset.s)};
+ wing.onfocusin=e=>{const a=e.target.closest('a');if(a)show(a.dataset.s)};
+ // small screens show numbers only: first tap names the post, second tap opens it
+ wing.addEventListener('pointerdown',e=>{const a=e.target.closest('a');if(a)a.dataset.was=shown===a.dataset.s?1:''});
+ wing.onclick=e=>{const a=e.target.closest('a');if(a&&small.matches&&e.detail&&!a.dataset.was){e.preventDefault();show(a.dataset.s)}};
+ const paint=()=>{wing.classList.toggle('dim',!!pick);$$('.cell a').forEach(a=>a.classList.toggle('hit',BY[a.dataset.s].topic===pick));$$('.key button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===pick))};
+ $$('.key button').forEach(b=>b.onclick=()=>{pick=pick===b.dataset.t?'':b.dataset.t;paint();if(pick)show(P.find(p=>p.topic===pick).slug)});
+ show(shown);paint();
+}
+let spy;
+function article(p,{el,toc}){
+ const c=WHERE[p.slug];shown=p.slug;const lv=toc.length?Math.min(...toc.map(t=>t.level)):0,tops=toc.filter(t=>t.level===lv);
+ const near=[[0,-1],[1,0],[0,1],[-1,0]].map(([x,y])=>CELLS.find(q=>q.x===c.x+x&&q.y===c.y+y)).filter(Boolean).flatMap(q=>q.posts).concat(c.posts).filter(q=>q!==p).slice(0,5);
+ $('#main').innerHTML=`<article class="sheet" lang="${p.lang}" style="${col(p.topic)}"><header class="head"><p class="no" lang="en"><b>${c.addr}</b>${esc(K.topics[p.topic])}</p><div class="in"><h1 id="title" tabindex="-1">${p.titleHtml}</h1><p>${esc(p.subtitle)}</p></div></header>
+ <div class="facts" lang="en"><dl><div><dt>Date</dt><dd><time datetime="${p.date}">${day(p.date)}</time></dd></div><div><dt>Reading time</dt><dd>${p.minutes} min</dd></div></dl>${tops.length>1?`<nav class="toc" aria-label="In this post"><h2>In this post</h2>${tops.map(t=>`<a href="#${p.slug}/${t.id}"${langAttr(p)}>${esc(t.text)}</a>`).join('')}</nav>`:''}</div>
+ <div class="body"></div>
+ <aside class="pinned" lang="en"><div><h2>You are in ${c.addr}</h2><a class="mini" href="#posts" aria-label="Back to the plan"><div class="cells">${CELLS.map(q=>`<div class="cell${q===c?' me':''}" style="${col(q.topic)}"></div>`).join('')}</div>${walls(K.v1Path(),4)}</a>
+ <h2>Next door</h2><ul>${near.map(q=>`<li><a href="#${q.slug}"${langAttr(q)}><span>${WHERE[q.slug].addr}</span><em style="font-style:normal">${q.titleHtml}</em></a></li>`).join('')}</ul></div></aside></article>
+ <nav class="pair" aria-label="More posts">${[['Newer',newer(p)],['Older',older(p)]].map(([l,q])=>q?`<a href="#${q.slug}" style="${col(q.topic)}"${langAttr(q)}><span lang="en">${l}, ${WHERE[q.slug].addr}</span>${q.titleHtml}</a>`:`<a href="#posts"><span>${l}</span>Nothing ${l.toLowerCase()} here. Back to the plan</a>`).join('')}</nav>`;
+ $('.body').append(el);
+ spy?.disconnect();const links=$$('.toc a');if(links.length){spy=new IntersectionObserver(()=>{let k=-1;tops.forEach((t,i)=>{if(t.el.getBoundingClientRect().top<innerHeight*.35)k=i});links.forEach((a,i)=>a.classList.toggle('now',i===k))},{rootMargin:'0px 0px -60% 0px'});tops.forEach(t=>spy.observe(t.el))}
+}
+boot({home,article});
+</script>
+</body>
+</html>

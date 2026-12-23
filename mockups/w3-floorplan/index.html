@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:ital,wght@0,300..800;1,400&family=Chivo+Mono:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><style>
+:root{--bg:#1240b4;--ink:#fff;--soft:#c9d8ff;--mark:#ffe45c;--focus:#ffe45c;--mono:"Chivo Mono",monospace;--body:400 18px/1.65 Chivo,sans-serif;--head:700 1em/1.15 Chivo,sans-serif;--head-ls:-.015em;--rule:1px solid #1240b4;--link:#1240b4;--code-chip:#1240b414;--wide:800px;
+--sh-background:#0b2a7c;--sh-foreground:#f2f6ff;--sh-token-keyword:#ffe45c;--sh-token-string:#a8f0c6;--sh-token-string-expression:#a8f0c6;--sh-token-comment:#a9bdf2;--sh-token-function:#9fdcff;--sh-token-constant:#ffc3a0;--sh-token-punctuation:#d5e0ff}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.4 Chivo,sans-serif}
+.sheet{padding:62px 40px 40px 62px;max-width:1720px;margin:auto}
+#plan{position:relative;aspect-ratio:1/1.25}#plan>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cell{position:absolute;padding:clamp(10px,1.1vw,20px)}
+.room{display:flex;flex-direction:column;gap:7px;transition:background .15s}.room:hover,.room:focus-within{background:#ffffff1c}
+.room h2{white-space:nowrap;font:500 13px/1.2 var(--mono);margin:0 0 4px;color:var(--soft)}
+.room a{text-decoration:none;font-size:clamp(14px,1.08vw,17.5px);line-height:1.18;font-weight:500;text-wrap:balance;padding:3px 0}.room a:hover{color:var(--mark);text-decoration:underline}
+.room.wide{display:block;columns:2;column-gap:26px}.room.wide h2{column-span:all;margin-bottom:9px}.room.wide a{display:block;break-inside:avoid;margin-bottom:7px}
+h1{font-weight:700;font-size:clamp(34px,4.35vw,76px);line-height:.94;letter-spacing:-.04em;margin:0}
+.note p{margin:0 0 .8em;font-size:clamp(15px,1.15vw,18px);line-height:1.42;color:var(--soft);max-width:34ch}.note h2{font-size:clamp(20px,1.7vw,28px);margin:0 0 10px;letter-spacing:-.02em}
+.tb{border:2px solid;align-self:end}.tb a,.tb b{display:block;padding:11px 14px;border-top:1px solid;text-decoration:none}.tb b{border:0;font-size:18px;line-height:1.15}.tb a:hover{background:#fff;color:var(--bg)}
+.open{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:none;border:0;padding:0;text-align:left;width:100%}.open svg{width:clamp(70px,8vw,130px);display:block}.open span{font-size:clamp(16px,1.35vw,22px);line-height:1.15;font-weight:600}.open small{display:block;font:400 14px/1.4 var(--mono);color:var(--soft);margin-top:6px}.open:hover span{color:var(--mark)}
+#one{display:none;border:9px solid #fff;padding:4vw;min-height:80vh}#one h1{max-width:10ch}#one .top{display:flex;justify-content:space-between;gap:30px;margin-bottom:46px;align-items:start}#one .open{width:auto}#one ol{list-style:none;margin:0;padding:0;columns:3;column-gap:44px}#one li{break-inside:avoid;border-top:1px solid #ffffff66}#one li a{display:block;padding:11px 0;text-decoration:none;font-size:17px;line-height:1.22;font-weight:500}#one li a:hover{color:var(--mark)}#one time{display:block;font:400 13px/1.5 var(--mono);color:var(--soft)}
+.simple #plan,.simple #sched{display:none!important}.simple #one{display:block}
+#sched{display:none}
+footer{padding:20px 62px 36px;display:flex;gap:26px;flex-wrap:wrap}footer a{padding:10px 0}footer>span:first-child{margin-right:auto;padding:10px 0}
+[data-view=post]{background:#f4f7ff;color:#0b2466;padding:26px;min-height:100vh}
+.draw{border:3px solid #1240b4;max-width:1500px;margin:auto;display:grid;grid-template-columns:270px minmax(0,1fr)}
+.key{border-right:1px solid #1240b4;padding:26px}.key .stick{position:sticky;top:26px}.key svg{width:100%;display:block;overflow:visible}.key p{font:400 14px/1.4 var(--mono);margin:16px 0 8px}.key ul{list-style:none;margin:0;padding:0}.key li a{display:block;padding:9px 0;border-top:1px solid #1240b455;text-decoration:none;font-size:16px;line-height:1.25;font-weight:500}.key li a:hover{text-decoration:underline}.key .home{display:block;font-weight:700;font-size:18px;text-decoration:none;padding:6px 0 18px}
+article{padding:clamp(24px,5vw,76px) clamp(18px,5vw,84px) 50px}article h1{font-size:clamp(36px,4.8vw,74px);max-width:17ch}.sub{font-size:22px;line-height:1.4;max-width:42ch;margin:20px 0 40px}
+.stamp{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;border-top:3px solid #1240b4;grid-column:1/-1}.stamp>div{padding:14px 18px;border-left:1px solid #1240b4;font-size:16px}.stamp>div:first-child{border:0}.stamp small,.pn small{display:block;font:400 13px/1.5 var(--mono)}
+.pn{display:grid;grid-template-columns:1fr 1fr;grid-column:1/-1;border-top:1px solid #1240b4}.pn a{display:block;padding:20px 18px;text-decoration:none;font-weight:600;font-size:19px;height:100%}.pn div+div{border-left:1px solid #1240b4}.pn a:hover{background:#1240b4;color:#fff}
+body[data-at=post]{background:#f4f7ff;color:#0b2466;--focus:#1240b4}
+@media(max-width:1080px){.sheet{padding:20px 16px}#plan{aspect-ratio:auto;display:flex;flex-direction:column;gap:20px}#plan>svg{position:relative;order:2;height:auto;aspect-ratio:1;margin:26px 0 0 22px;width:calc(100% - 26px)}.cell{position:static!important;width:auto!important;height:auto!important;padding:0}.room,.room.wide{display:none}.say{order:0;padding-top:20px}h1{font-size:clamp(46px,11vw,84px)}.open{order:3}.ob{order:3}.tbw{order:6}.note{order:5}.tb{order:6}#sched{display:block;margin-top:26px}
+#sched h2{font-size:26px;margin:34px 0 0;letter-spacing:-.02em}#sched h3{font:400 14px/1 var(--mono);margin:16px 0 4px;color:var(--soft)}#sched a{display:block;padding:11px 0;border-top:1px solid #ffffff55;text-decoration:none;font-size:18px;line-height:1.25;font-weight:500}
+.note p{max-width:60ch;font-size:17px}#one ol{columns:1}#one{padding:24px 18px;border-width:6px}#one .top{flex-direction:column}footer{padding:20px 16px}
+.draw{grid-template-columns:minmax(0,1fr)}.key{border-right:0;border-bottom:1px solid;padding:16px 18px;display:block}.key .stick{position:static;display:grid;grid-template-columns:minmax(0,1fr) 84px;align-items:center}.key p,.key ul{display:none}.key .home{padding:0}.stamp{grid-template-columns:1fr 1fr}.stamp>div:nth-child(3){border-left:0}.stamp>div:nth-child(n+3){border-top:1px solid #1240b4}[data-view=post]{padding:10px}}
+@media(min-width:720px) and (max-width:1080px){#one ol{columns:2}}
+@media(max-width:560px){.pn{grid-template-columns:minmax(0,1fr)}.pn div+div{border-left:0;border-top:1px solid}}
+</style></head><body><main data-view="home"><div class="sheet"><div id="plan"></div><div id="sched"></div><section id="one"><div class="top"><h1>If it looks simple, it was hard.</h1><button class="open" data-open="0"></button></div><ol></ol></section></div>
+<footer><span>Wouter van Ranst</span><span class="ln" style="display:contents"></span></footer></main>
+<main data-view="post" hidden><div class="draw"><div class="key"><div class="stick"><a class="home" href="#home">Wouter on Architecture</a><div id="here"></div><p id="hn"></p><ul id="near"></ul></div></div><article><h1 data-f="title"></h1><p class="sub" data-f="subtitle"></p><div class="prose" data-f="body"></div></article>
+<nav class="pn" aria-label="More posts"><div data-f="older"></div><div data-f="newer"></div></nav><div class="stamp"><div><small>Drawing</small>If it looks simple, it was hard.</div><div><small>Date</small><span data-f="date"></span></div><div><small>Room</small><span id="rm"></span></div><div><small>Reading time</small><span data-f="min"></span></div></div></div></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script>
+{const $=i=>document.getElementById(i),q=s=>document.querySelector(s);
+// Rooms are the enclosed spaces of the V.1 figure. [topic, number of posts, cells...]
+const plan=[['ideas',2,[0,0]],['ideas',2,[1,1]],['ideas',2,[2,0]],['ideas',3,[3,0]],['net',6,[2,1],[3,1]],['net',3,[4,1]],['net',3,[5,1]],['net',3,[3,2]],['people',2,[2,2]],['people',2,[2,3]],['people',2,[1,4]],['people',2,[0,4]],['projects',5,[3,4],[2,4],[3,3]],['architecture',2,[4,3]],['architecture',2,[4,4]],['architecture',2,[5,4]],['architecture',2,[4,5]],['architecture',1,[3,5]],['architecture',1,[2,5]]];
+const left={},wing=Object.keys(KIT.topics);wing.forEach(t=>left[t]=W.posts.filter(p=>p.topic===t));const cnt={};
+const rooms=plan.map(([t,n,...c])=>{cnt[t]=(cnt[t]||0)+1;return{t,c,id:`${wing.indexOf(t)+1}.${cnt[t]}`,posts:left[t].splice(0,n)}});
+rooms.forEach(r=>{while(left[r.t].length&&r.c.length>1)r.posts.push(left[r.t].shift())});
+const at=(x,y)=>rooms.find(r=>r.c.some(c=>c[0]===x&&c[1]===y));
+const door=[];const seen=new Set([rooms[12]]),todo=[rooms[12]];
+while(todo.length){const r=todo.shift();for(const[x,y]of r.c)for(const[dx,dy]of[[0,-1],[1,0],[0,1],[-1,0]]){const o=at(x+dx,y+dy);if(o&&o!==r&&!seen.has(o)){seen.add(o);todo.push(o);door.push([x,y,dx,dy])}}}
+const doors=door.map(([x,y,dx,dy])=>{const w=.2,k=.76;if(dx){const X=x+(dx>0?1:0),a=y+k;dx=-1;return `<path class="gap" d="M${X} ${a}V${a+w}"/><path class="leaf" d="M${X} ${a}h${dx*w}a${w} ${w} 0 0 ${dx>0?1:0} ${-dx*w} ${w}"/>`}
+ const Y=y+(dy>0?1:0);dy=-1;const a=x+.76;return `<path class="gap" d="M${a} ${Y}H${a+w}"/><path class="leaf" d="M${a} ${Y}v${dy*w}a${w} ${w} 0 0 ${dy>0?0:1} ${w} ${-dy*w}"/>`}).join('');
+const nums=rooms.map(r=>`<text x="${r.c[0][0]+.5}" y="${r.c[0][1]+.68}">${r.id}</text>`).join('');
+const axis=[0,1,2,3,4,5,6].map(i=>`<path class="ax" d="M${i} -.13V6.1M-.13 ${i}H6.1"/>`).join('')+[0,1,2,3,4,5].map(i=>`<text class="g" x="${i+.5}" y="-.1">${'ABCDEF'[i]}</text><text class="g" x="-.14" y="${i+.53}">${i+1}</text>`).join('');
+const style=(bg)=>`<style>.w{fill:none;stroke:currentColor;stroke-width:.05;stroke-linecap:square}.gap{fill:none;stroke:${bg};stroke-width:.07}.leaf{fill:none;stroke:currentColor;stroke-width:.009}.ax{fill:none;stroke:currentColor;stroke-width:.005;stroke-dasharray:.05 .03;opacity:.55}</style>`;
+const wide=`<svg viewBox="0 0 6 6" preserveAspectRatio="none" role="img" aria-label="Floor plan in the shape of the V.1 figure"><style>#plan text{display:none}#plan .g{display:block;fill:#c9d8ff;font:.1px 'Chivo Mono';text-anchor:middle}@media(max-width:1080px){#plan text{display:block;fill:#fff;font:.24px 'Chivo Mono';text-anchor:middle}#plan .g{font-size:.13px}}</style>${style('#1240b4')}${axis}<path class="w" d="${W.path(0)}"/>${doors}${nums}</svg>`;
+const box=(x,y,w,h,c,html)=>`<div class="cell ${c}" style="left:${x/.06}%;top:${y/.06}%;width:${w/.06}%;height:${h/.06}%">${html}</div>`;
+const link=p=>`<a href="#${p.slug}" lang="${p.lang}">${p.titleHtml}</a>`;
+$('plan').innerHTML=wide+box(4,0,2,1,'say','<h1>If it looks simple, it was hard.</h1>')+rooms.map(r=>{const xs=r.c.map(c=>c[0]),ys=r.c.map(c=>c[1]),x=Math.min(...xs),y=Math.min(...ys),ell=r.t==='projects';
+ return box(x,ell?4:y,Math.max(...xs)-x+1,ell?1:Math.max(...ys)-y+1,'room'+(r.c.length===2||ell?' wide':''),`<h2>${r.id} ${KIT.topics[r.t]}</h2>${r.posts.map(link).join('')}`)}).join('')
+ +box(0,2,2,1.9,'note',`<h2>Wouter on Architecture</h2><div id="about">${KIT.site.about.map(p=>`<p>${p}</p>`).join('')}</div>`)
+ +box(4.15,2,1.85,1,'ob','<button class="open" data-open="1"></button>')
+ +box(5.1,5.1,.9,.9,'tbw',`<div class="tb"><b>Wouter van Ranst</b>${W.links}</div>`);
+$('sched').innerHTML=wing.map(t=>`<h2>${KIT.topics[t]}</h2>`+rooms.filter(r=>r.t===t).map(r=>`<h3 id="r${r.id.replace('.','-')}">Room ${r.id}</h3>`+r.posts.map(link).join('')).join('')).join('');
+q('#one ol').innerHTML=W.posts.map(p=>`<li><a href="#${p.slug}" lang="${p.lang}"><time datetime="${p.date}">${W.date(p.date,{day:'numeric',month:'short',year:'numeric'})}</time>${p.titleHtml}</a></li>`).join('');
+document.querySelectorAll('.open').forEach(b=>{const on=b.dataset.open==='1';b.innerHTML=W.svg(on?1:0,on?.22:.18)+`<span>${on?'Take out the walls':'Put the walls back'}<small>${on?'V.674':'V.1'}</small></span>`;b.onclick=()=>{const f=()=>{document.body.classList.toggle('simple',on);scrollTo(0,0)};document.startViewTransition&&!W.calm.matches?document.startViewTransition(f):f()}});
+q('.ln').innerHTML=W.links;
+W.start({post(p){const r=rooms.find(r=>r.posts.includes(p));$('rm').textContent=r.id+' '+KIT.topics[r.t];$('hn').textContent='Also in room '+r.id;
+ $('here').innerHTML=`<svg viewBox="-.1 -.1 6.2 6.2" role="img" aria-label="You are in room ${r.id}">${r.c.map(([x,y])=>`<path fill="#1240b4" d="M${x} ${y}h1v1h-1z"/>`).join('')}<path fill="none" stroke="#1240b4" stroke-width=".1" stroke-linecap="square" d="${W.path(0)}"/></svg>`;
+ $('near').innerHTML=r.posts.filter(x=>x!==p).map(x=>`<li>${link(x)}</li>`).join('')}});}
+</script></body></html>

@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..600&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{--font:"Familjen Grotesk",sans-serif;--bg:#fbf5d4;--ink:#24210f;--dim:#69633f;--line:#e2d9a6;--w:680px;--body:400 19px/1.65 var(--font)}
+.c{max-width:900px;margin:auto;padding:8vh 24px 9vh}.c h1{font-size:21px;font-weight:400;margin-bottom:9vh}article h1{font-size:clamp(36px,5.4vw,66px);line-height:1.03;letter-spacing:-.035em}.f>details{border-bottom:1px solid var(--line)}.f>details:first-child{border-top:1px solid var(--line)}.f summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:26px;align-items:center;padding:24px 0;font-size:clamp(27px,4vw,44px);letter-spacing:-.025em;line-height:1.1}.f summary::-webkit-details-marker{display:none}.f summary span:last-child{font-size:18px;letter-spacing:0;color:var(--dim)}.f summary svg{width:40px}.f summary svg+svg,.f [open]>summary svg:first-child{display:none}.f [open]>summary svg+svg{display:block}.f ul{padding:0 0 34px 70px}
+.about{margin-top:9vh}@media(max-width:600px){.f summary{grid-template-columns:32px minmax(0,1fr) auto;gap:16px;padding:20px 0}.f summary svg{width:30px}.f ul{padding-left:0}}
+</style></head><body>
+<main data-view="home"><div id="tp"></div><div class="c"><h1>If it looks simple, it was hard.</h1><div class="f" id="l"></div><div class="about" id="about"></div><div id="k"></div></div></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+S.put('tp',S.top());S.put('l',Object.entries(KIT.topics).map(([t,l])=>{const x=P.filter(p=>p.topic===t);return `<details name="t"><summary><span>${W.svg(1,.14)}${W.svg(0,.14)}</span><span>${l}</span><span>${x.length}</span></summary><ul class="li">${S.li(x)}</ul></details>`}).join(''));S.put('about',S.about());S.put('k',S.links());S.post();W.start();}
+</script></body></html>

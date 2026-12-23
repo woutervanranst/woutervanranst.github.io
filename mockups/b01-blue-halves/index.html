@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%23005ab3'/%3E%3Cpath d='M8 8h16v16H8z' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="../w-shared/prose.css">
+<style>
+/* Two colours. Blue holds everything there is, white holds the one thing you read. */
+:root{--blue:#005ab3;--white:#fff;--ink:#0c1a2b;--dim:#53647a;--pale:#d5e4f4;--tint:#eff5fb;--rule-b:#ffffff47;--rule-w:#005ab333;--pad:clamp(20px,3.2vw,48px);--edge:14px;
+ --sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'Fragment Mono',ui-monospace,monospace;
+ --body:400 18px/1.66 var(--sans);--head:600 1em/1.18 var(--sans);--head-ls:-.02em;--h2:1.55em;--measure:36em;--wide:52em;--link:var(--blue);--code-chip:var(--tint);--rule:1px solid var(--rule-w);
+ --sh-background:var(--tint);--sh-foreground:var(--ink);--sh-token-comment:#53647a;--sh-token-constant:#005ab3;--sh-token-function:#00468c;--sh-token-keyword:#005ab3;--sh-token-punctuation:#40536b;--sh-token-string:#7a3c00;--sh-token-string-expression:#7a3c00}
+body{font:400 17px/1.5 var(--sans);color:var(--ink);background:var(--white)}
+h1,h2,h3,p,ul,ol,figure{margin:0}ul,ol{list-style:none;padding:0}svg{display:block;width:100%;height:auto}a{text-decoration:none}button{background:none;border:0;padding:0}
+.prose ul,.prose ol{list-style:revert;padding-left:1.4em}.prose li::marker{color:var(--blue)}.prose p{margin-bottom:1.15em}
+[tabindex="-1"]:focus{outline:none}.prose table code{font-size:.93em}.prose td,.prose th{min-width:10.5em;overflow-wrap:normal}.prose .diagram{padding:20px 0}.prose .diagram svg{min-width:760px}.li span,.bot p,.sub,.near a{text-wrap:pretty}::selection{background:var(--blue);color:#fff}.b ::selection{background:#fff;color:var(--blue)}
+.b{background:var(--blue);color:#fff;--focus:#fff}.w{background:var(--white);--focus:var(--blue)}
+.skip{position:fixed;left:8px;top:-80px;z-index:9;background:#fff;color:var(--blue);padding:12px 18px}.skip:focus{top:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px}nav{display:flex;gap:26px}
+nav a:hover,.go:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:1px}
+[aria-current=page]{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.name{font-weight:600;letter-spacing:-.01em;display:inline-flex;align-items:center;min-height:44px}
+
+/* Home: the picture is the page */
+.home{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;min-height:100dvh;--f:min(50dvh,50vw - 2*var(--pad) - 64px)}
+.home>*{padding-inline:var(--pad)}
+.home>.top{padding-top:14px}.home>.top.w{display:flex;justify-content:flex-end}
+.fig{display:flex;align-items:flex-end;gap:16px;padding-top:3.2vh;padding-bottom:4vh}
+.fig figcaption{font-size:17px;line-height:1;padding-bottom:4px}
+.pic{width:var(--f);flex:none;position:relative;display:block}.w .pic{color:var(--blue)}
+.pic .in{position:absolute;inset:auto 9% 8.5%;transition:opacity .25s}
+.pic h1{font-size:calc(var(--f)*.128);line-height:.98;letter-spacing:-.045em;font-weight:600}
+.pic .say{opacity:0;color:var(--ink);font-size:clamp(17px,calc(var(--f)*.05),25px);line-height:1.32;letter-spacing:-.01em}
+.pic.on h1{opacity:0}.pic.on .say{opacity:1}.pic.draw h1{opacity:0}
+.bot{padding-bottom:34px}
+.li a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:9px 0 10px;border-top:1px solid var(--rule-b);line-height:1.35}
+.li time{color:var(--pale);font-size:15px;white-space:nowrap}
+.li a:hover,.li a:focus-visible{background:#fff;color:var(--blue);box-shadow:-12px 0 #fff,12px 0 #fff}.li a:hover time,.li a:focus-visible time{color:var(--blue)}
+.go{display:flex;align-items:center;min-height:44px;font-weight:600;border-top:1px solid var(--rule-b)}
+.bot.w{border:0}.bot.w p{max-width:31em}.bot.w p+p{margin-top:.7em}.bot.w nav{margin-top:12px;color:var(--blue);font-weight:600}
+.bot.w>div{border-top:1px solid var(--rule-w);padding-top:10px}
+
+/* All posts: blue takes the whole page */
+.all{min-height:100dvh;padding:14px var(--pad) 12vh}.bar{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.all h1,.none h1{font-size:clamp(40px,6vw,84px);line-height:1;letter-spacing:-.045em;font-weight:600;margin-top:7vh}
+.tp{display:flex;flex-wrap:wrap;gap:0 26px;margin:22px 0 6vh}.tp button{min-height:44px;color:var(--pale)}.tp button:hover{color:#fff}.tp [aria-pressed=true]{color:#fff;text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:2px}
+.yr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:0 var(--pad);margin-bottom:7vh}.yr h2{font-size:clamp(26px,2.6vw,38px);font-weight:400;letter-spacing:-.03em;line-height:1.1;padding-top:7px;border-top:1px solid var(--rule-b)}
+.yr .li a{grid-template-columns:minmax(0,1fr) 11em 4em;font-size:18px}.yr .li small{color:var(--pale);font-size:15px}.yr .li time{text-align:right}.yr .li a:hover small,.yr .li a:focus-visible small{color:var(--blue)}
+
+/* Article: the white square, grown into a sheet, on a blue page */
+.post{display:grid;grid-template-columns:clamp(270px,23vw,340px) minmax(0,1fr);min-height:100dvh}
+.side{position:sticky;top:0;align-self:start;height:100dvh;overflow:auto;padding:14px 0 24px 26px;display:flex;flex-direction:column}
+.side nav{gap:20px}.mk{display:flex;align-items:flex-end;gap:12px;margin:3vh 0 auto;line-height:1}.mk svg{width:clamp(84px,14vh,124px)}
+.near{margin-top:30px}.near a{display:block;padding:9px 18px 10px 0;line-height:1.3;font-size:16px;border-top:1px solid var(--rule-b)}
+.near a:not([aria-current]):hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.near [aria-current]{background:#fff;color:var(--blue);font-weight:600;text-decoration:none;margin-left:-26px;padding-left:26px;border-color:#fff}.near li:has([aria-current])+li a{border-color:transparent}
+.near .go{display:flex;font-weight:600;padding:0}
+.sheet{margin:var(--edge) var(--edge) var(--edge) 0;padding:9vh clamp(24px,5.5vw,88px) 0;color:var(--ink)}
+.sheet h1{font-size:clamp(34px,4.3vw,62px);line-height:1.03;letter-spacing:-.04em;font-weight:600;text-wrap:balance;max-width:14em;overflow-wrap:break-word;color:var(--blue)}
+.sub{font-size:clamp(19px,1.55vw,22px);line-height:1.42;margin-top:18px;max-width:30em}
+.meta{display:flex;flex-wrap:wrap;gap:0 22px;color:var(--dim);font-size:16px;margin:16px 0 7vh}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px}
+.toc{display:none}.toc a{display:block;min-height:0;padding:6px 0;line-height:1.3;font-size:15px;color:var(--dim)}.toc a:hover,.toc .at{color:var(--blue)}.toc .at{font-weight:600}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:9vh;border-top:1px solid var(--rule-w);padding:18px 0 7vh}.pn a{color:var(--blue);font-weight:600;font-size:clamp(18px,1.6vw,23px);line-height:1.22;letter-spacing:-.02em;display:block;text-wrap:balance}.pn a:hover{text-decoration:underline;text-underline-offset:.16em;text-decoration-thickness:1px}.pn small{display:block;font-size:16px;font-weight:400;letter-spacing:0;color:var(--dim);margin-bottom:6px}.pn .o{text-align:right}
+.ab{font-size:clamp(20px,1.8vw,25px);line-height:1.5;max-width:27em;margin-top:28px}.ab p+p{margin-top:.8em}.sheet .ext{color:var(--blue);font-weight:600;margin-top:20px}
+.play{margin:9vh 0;max-width:440px;color:var(--blue)}.play svg{width:min(100%,300px)}.play label{display:flex;justify-content:space-between;color:var(--ink);margin-top:22px}.play input{width:100%;height:44px;margin:0;accent-color:var(--blue);cursor:pointer}
+.none{min-height:100dvh;padding:14px var(--pad) 10vh}.none .t{width:min(38vh,60vw);margin-top:8vh}.none .go{border:0;margin-top:14px}
+.phone{display:none}
+@media(min-width:1240px){.has-toc .cols{grid-template-columns:minmax(0,1fr) 190px}.has-toc .toc{display:block;position:sticky;top:40px;align-self:start;max-height:calc(100dvh - 80px);overflow:auto}}
+@media(max-width:960px){
+ .post{display:block}.side{display:none}.phone{display:flex;position:sticky;top:0;z-index:3;justify-content:space-between;align-items:center;padding:4px 20px}.phone svg{width:26px}.phone .name{gap:11px;font-size:16px}.phone nav{gap:16px;font-size:16px}
+ .sheet{margin:0 8px 8px;padding-top:6vh}.yr{grid-template-columns:1fr}.yr h2{border:0;padding-bottom:12px}}
+@media(max-width:760px){
+ /* still two halves: the picture stays side by side, the rest stacks */
+ .home{--f:calc(50vw - 36px);grid-template-rows:auto auto auto 1fr}.home>.top{padding-inline:18px}.home .fig{padding:14px 18px 22px;flex-direction:column;align-items:flex-start;gap:12px}.home .bot{grid-column:1/-1;padding:6px 20px 26px}
+ .home>.top .name{line-height:1.15}.home nav{gap:18px}.home>.top.w{align-items:flex-start}.pic h1{font-size:calc(var(--f)*.135)}.bot.w{padding-top:18px!important}.bot.w>div{border:0}.pic .say{display:none}
+ .li a{padding:12px 0}.yr .li a{grid-template-columns:minmax(0,1fr) auto}.yr .li small{display:none}.li a:hover{box-shadow:-20px 0 #fff,20px 0 #fff}
+ :root{--body:400 17px/1.62 var(--sans)}.pn{grid-template-columns:1fr;gap:22px}.pn .o{text-align:left}.meta{margin-bottom:5vh}.tp{gap:0 20px}}
+@media(max-width:350px){.name span{display:none}}
+/* The square grows into the sheet, the tangle shrinks into the corner */
+.home .w .pic,.sheet{view-transition-name:sheet}.home .b .pic,.mk svg,.none .t{view-transition-name:tangle}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.3,.7,.1,1)}
+::view-transition-old(sheet),::view-transition-new(sheet){height:100%;width:100%;object-fit:cover;object-position:0 0}
+@media print{.side,.phone,.pn,.toc{display:none!important}.post{display:block}.sheet{margin:0;padding:0}}
+</style></head><body>
+<a class="skip" href="#posts">Skip to all posts</a>
+<main class="home" data-view="home">
+ <div class="top b"><a class="name" href="#">Wouter on Architecture</a></div><div class="top w"><nav aria-label="Site"><a href="#posts">Posts</a><a href="#about">About</a></nav></div>
+ <figure class="fig b"><a class="pic" id="v1" href="#posts" aria-label="All posts"></a><figcaption>V.1</figcaption></figure>
+ <figure class="fig w"><div class="pic" id="v2"><div id="sq"></div><h1 class="in" id="slogan"></h1><p class="in say" id="say" aria-hidden="true"></p></div><figcaption>V.674</figcaption></figure>
+ <section class="bot b" aria-label="Newest posts"><ul class="li" id="new"></ul><a class="go" href="#posts" id="more"></a></section>
+ <section class="bot w" aria-label="About"><div><div id="intro"></div><nav class="x" aria-label="Elsewhere"></nav></div></section>
+</main>
+<main class="all b" data-view="posts" hidden><div class="bar"><a class="name" href="#">Wouter on Architecture</a><nav aria-label="Site"><a href="#posts" aria-current="page">Posts</a><a href="#about">About</a></nav></div>
+ <h1 tabindex="-1">Posts</h1><div class="tp" id="tp" role="group" aria-label="Filter by theme"></div><div id="years"></div></main>
+<div class="post b" data-view="post about" hidden>
+ <div class="phone b"><a class="name" href="#"><i class="m"></i><span>Wouter on Architecture</span></a><nav aria-label="Site"><a href="#posts">Posts</a><a href="#about">About</a></nav></div>
+ <aside class="side"><a class="name" href="#">Wouter on Architecture</a><nav aria-label="Site"><a href="#posts">Posts</a><a href="#about">About</a></nav>
+  <div class="mk" aria-hidden="true"><i class="m" id="mk"></i><span id="ver">V.1</span></div><ul class="near" id="near"></ul></aside>
+ <main class="sheet w">
+  <div data-view="post"><article><h1 id="title" data-f="title" tabindex="-1"></h1><p class="sub" data-f="subtitle"></p><p class="meta" lang="en"><span data-f="date"></span><span data-f="min"></span><span data-f="topic"></span></p>
+   <div class="cols"><div class="prose" data-f="body"></div><nav class="toc" id="toc" aria-label="On this page" lang="en"></nav></div></article>
+   <nav class="pn" aria-label="More posts"><div data-f="newer"></div><div class="o" data-f="older"></div></nav></div>
+  <div data-view="about"><h1 tabindex="-1">About</h1><div class="ab" id="ab"></div><nav class="x ext" aria-label="Elsewhere"></nav>
+   <div class="play"><div id="pl"></div><label for="rg"><span id="cap"></span><output id="ro" for="rg"></output></label><input type="range" id="rg" min="1" max="674" value="1"></div></div>
+ </main></div>
+<main class="none b" data-view="404" hidden><a class="name" href="#">Wouter on Architecture</a><div class="t" id="t4"></div><h1 tabindex="-1">Page not found</h1><a class="go" href="#posts">Go to all posts</a></main>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script>
+<script>
+const $=i=>document.getElementById(i),K=KIT,P=W.posts,S=.11,la=p=>p.lang==='nl'?' lang="nl"':'',short=d=>W.date(d,{day:'numeric',month:'short'}),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const G=(()=>{const a=[],b=[];K.v1.H.forEach(([y,s,e])=>{for(let x=s;x<e;x++)a.push(`${x} ${y}h1`)});K.v1.V.forEach(([x,s,e])=>{for(let y=s;y<e;y++)a.push(`${x} ${y}v1`)});
+ for(let i=0;i<6;i++)b.push(`${i} 0h1`,`${i} 6h1`,`0 ${i}v1`,`6 ${i}v1`);
+ let r=674;const rnd=()=>(r=r*16807%2147483647)/2147483647,mix=l=>l.map(v=>[rnd(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]),off=mix(a.filter(v=>!b.includes(v))),on=mix(b.filter(v=>!a.includes(v)));
+ return t=>{const o=new Set(off.slice(0,Math.round(off.length*t)));return[...a.filter(v=>!o.has(v)),...on.slice(0,Math.round(on.length*t))]}})();
+const draw=(t,s)=>`<svg viewBox="-.1 -.1 6.2 6.2" fill="none" stroke="currentColor" stroke-width="${s}" stroke-linecap="square" aria-hidden="true"><path d="${t<=0?K.v1Path():t>=1?K.v674Path:G(t).map(v=>'M'+v).join('')}"/></svg>`;
+const paras=K.site.about.map(p=>`<p>${esc(p)}</p>`).join('');
+$('cap').textContent=K.site.slogan;$('slogan').innerHTML=K.site.slogan.replace(/^(If it looks) (simple,) (.*)$/,'$1<br>$2<br>$3');$('v1').innerHTML=$('t4').innerHTML=draw(0,S);$('sq').innerHTML=draw(1,S);
+$('new').innerHTML=P.slice(0,5).map(p=>`<li><a href="#${p.slug}"${la(p)}><span>${p.titleHtml}</span><time datetime="${p.date}" lang="en">${short(p.date)}</time></a></li>`).join('');
+$('more').textContent=`All ${P.length} posts`;$('intro').innerHTML=$('ab').innerHTML=paras;document.querySelectorAll('.x').forEach(e=>e.innerHTML=W.links);
+// Point at a title and the square says what it is about
+const say=a=>{const p=a&&W.by[a.hash.slice(1)];if(p)$('say').textContent=p.subtitle;$('v2').classList.toggle('on',!!p)};
+for(const [on,off] of [['mouseover','mouseleave'],['focusin','focusout']]){$('new').addEventListener(on,e=>say(e.target.closest('a')));$('new').addEventListener(off,()=>say())}
+// All posts
+let topic='';const list=()=>{$('years').innerHTML=W.years.map(y=>{const l=P.filter(p=>p.date.startsWith(y)&&(!topic||p.topic===topic));return l.length?`<section class="yr"><h2>${y}</h2><ul class="li">${l.map(p=>`<li><a href="#${p.slug}"${la(p)}><span>${p.titleHtml}</span><small lang="en">${esc(K.topics[p.topic])}</small><time datetime="${p.date}" lang="en">${short(p.date)}</time></a></li>`).join('')}</ul></section>`:''}).join('');
+ $('tp').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===topic))};
+$('tp').innerHTML=[['','All'],...Object.entries(K.topics)].map(([k,v])=>`<button type="button" data-t="${k}">${esc(v)}</button>`).join('');$('tp').onclick=e=>{const b=e.target.closest('button');if(b){topic=b.dataset.t;list()}};list();
+// While you read, the tangle works its way to V.674
+const ms=[...document.querySelectorAll('.m')];let last=-1,heads=[];
+const mark=t=>{t=Math.round(Math.max(0,Math.min(1,t))*200)/200;if(t===last)return;last=t;ms.forEach(m=>m.innerHTML=draw(t,m.id?.13:.4));$('ver').textContent='V.'+Math.round(1+673*t)};
+const read=()=>{if(document.body.dataset.at!=='post')return;const b=document.querySelector('.prose').getBoundingClientRect(),end=b.bottom+scrollY-innerHeight;mark(end<=0?1:scrollY/end);
+ let c=0;heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<140)c=i});$('toc').querySelectorAll('a').forEach((a,i)=>a.classList.toggle('at',i===c))};
+addEventListener('scroll',()=>requestAnimationFrame(read),{passive:true});addEventListener('resize',read);
+const near=p=>{const i=p?P.indexOf(p):0,s=p?Math.max(0,Math.min(P.length-5,i-2)):0;$('near').innerHTML=P.slice(s,s+5).map(q=>`<li><a href="#${q.slug}"${la(q)}${q===p?' aria-current="page"':''}>${q.titleHtml}</a></li>`).join('')+`<li><a class="go" href="#posts">All ${P.length} posts</a></li>`};
+const jump=el=>{el.scrollIntoView({behavior:W.calm.matches?'auto':'smooth'});el.tabIndex=-1;el.focus({preventScroll:true})};
+// Links inside an article scroll; they do not leave it
+document.addEventListener('click',e=>{const a=e.target.closest('.prose a[href^="#"],.toc a');if(!a)return;const id=decodeURIComponent(a.getAttribute('href').slice(1)),t=!W.by[id]&&document.querySelector('.prose [id="'+CSS.escape(id)+'"]');if(!t&&W.by[id])return;e.preventDefault();if(t)jump(t)});
+let started=false;const focus=()=>{if(started)[...document.querySelectorAll('h1[tabindex]')].find(h=>h.getClientRects().length)?.focus({preventScroll:true});started=true};
+const play=()=>{const v=+$('rg').value;$('pl').innerHTML=draw((v-1)/673,S);$('ro').textContent='V.'+v};$('rg').oninput=play;play();
+const plain=()=>{document.querySelectorAll('.post nav a').forEach(a=>a.hash==='#about'&&document.body.dataset.at==='about'?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))};
+let drawn=false;
+W.start({morph:true,
+ home(){say();if(!drawn&&!W.calm.matches){const v=$('v2'),t0=performance.now();v.classList.add('draw');const f=n=>{const t=Math.min(1,(n-t0-250)/1100);$('sq').innerHTML=draw(Math.max(0,t),S);t<1?requestAnimationFrame(f):v.classList.remove('draw')};requestAnimationFrame(f)}drawn=started=true},
+ posts:focus,404:focus,about(){last=-1;mark(0);near();plain();focus()},
+ post(p){plain();near(p);const b=document.querySelector('.prose'),seen={};b.querySelectorAll('h2,h3,h4').forEach((h,i)=>{let id=h.id||'s-'+i;if(seen[id])id+='-'+i;seen[id]=1;h.id=id});
+  b.querySelectorAll('.table,.code').forEach(t=>{t.tabIndex=0;t.setAttribute('role','region');t.setAttribute('aria-label',t.className.includes('table')?'Table':'Code')});
+  const top=['H2','H3'].find(t=>b.querySelectorAll(t).length>2);heads=top?[...b.querySelectorAll(top)]:[];const ok=heads.length>2&&heads.length<16;if(!ok)heads=[];
+  document.querySelector('.sheet').classList.toggle('has-toc',ok);$('toc').innerHTML=heads.map(h=>`<a href="#${encodeURIComponent(h.id)}">${esc(h.textContent)}</a>`).join('');last=-1;read();focus()}});
+</script></body></html>

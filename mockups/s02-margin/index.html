@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wouter on Architecture</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&family=DM+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../w-shared/prose.css"><link rel="stylesheet" href="../s-shared/s.css"><style>
+:root{--font:Literata,serif;--bg:#fbfbfa;--w:640px;--ink:#1c1c1a}
+.g{display:grid;grid-template-columns:250px minmax(0,640px);gap:9vw;padding:0 var(--pad)}aside{position:sticky;top:0;height:100vh;padding:9vh 0 6vh;display:flex;flex-direction:column;justify-content:space-between}aside .who svg{width:74px}aside p{font-size:21px;line-height:1.35;margin-top:24px}aside nav{display:grid}aside nav a{padding:9px 0}
+.r{padding:9vh 0}.r h1{font-size:38px;line-height:1.18;font-weight:500;letter-spacing:-.015em;margin:10px 0 22px}.r .go{display:inline-block;padding:12px 0;text-decoration:underline;text-underline-offset:.2em}.r h2{font-size:18px;font-weight:600;margin:9vh 0 10px}
+.frame{display:contents}.g article{padding:9vh 0!important;margin:0!important}.g .pn{margin:0;padding:0 0 9vh}article h1{font-weight:500}
+@media(max-width:860px){.g{grid-template-columns:minmax(0,1fr);gap:0;padding:0 24px}aside{position:static;height:auto;padding:28px 0 0;display:grid;grid-template-columns:48px 1fr;gap:18px;align-items:center}.who{display:contents}aside .who svg{width:44px}aside p{margin:0;font-size:18px}aside nav{grid-column:1/-1;display:flex;gap:18px;font-size:16px;white-space:nowrap}.r{padding:5vh 0}.r h1{font-size:30px}}
+</style></head><body>
+<div class="g"><aside><div class="who"><div id="m"></div><p>If it looks simple, it was hard.</p></div><nav aria-label="Main"><a href="#home">Wouter on Architecture</a><a href="#older">All posts</a><a href="#about">About</a></nav></aside>
+<div id="col"><main data-view="home" class="r"><time id="d"></time><h1 id="t"></h1><div class="prose" id="x"></div><a class="go" id="go">Continue reading</a><h2 id="older">Earlier</h2><ul class="li" id="l"></ul><section class="about"><h2 id="about">About</h2><div id="ab"></div><div id="k"></div></section></main></div></div>
+<script src="../kit/kit.js"></script><script src="../w-shared/w.js"></script><script src="../s-shared/s.js"></script><script>
+{const $=i=>document.getElementById(i),P=W.posts;
+const p=P[0];S.put('m',W.svg(1,.13));const path=$('m').querySelector('path');S.put('d',W.date(p.date)+', '+p.minutes+' min read');S.put('t',p.titleHtml);$('go').href='#'+p.slug;S.put('l',S.li(P.slice(1)));S.put('ab',S.about());S.put('k',S.links());
+KIT.load(p.slug).then(h=>{const t=document.createElement('template');t.innerHTML=h;[...t.content.children].filter(e=>e.tagName==='P'&&!e.querySelector('.video,img')).slice(0,3).forEach(e=>$('x').append(e))});
+S.post({top:''});$('col').append(document.querySelector('[data-view=post]'));
+// The mark follows your reading: V.1 at the first line, V.674 at the last.
+const track=()=>{if(document.body.dataset.at!=='post')return;const h=document.documentElement.scrollHeight-innerHeight;path.setAttribute('d',W.path(Math.min(1,h>0?scrollY/h:1)))};addEventListener('scroll',track,{passive:true});
+W.start({home(){path.setAttribute('d',W.path(1))},post:track});}
+</script></body></html>
