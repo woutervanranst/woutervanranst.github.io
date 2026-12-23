@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Elsewhere from '../components/Elsewhere.astro';
+import Mark from '../components/Mark.astro';
+import Nav from '../components/Nav.astro';
+import PostList from '../components/PostList.astro';
+import { site } from '../lib/site';
+import { getPosts } from '../lib/posts';
+const posts = await getPosts();
+---
+<Base>
+  <div class="home">
+    <header>
+      <div class="top blue"><a class="name" href="/" aria-current="page">{site.title}</a></div>
+      <div class="top white"><Nav /></div>
+    </header>
+    <main id="main">
+      <figure class="figure blue"><a class="picture" href="/posts/" aria-label="All posts"><Mark /></a><figcaption>V.1</figcaption></figure>
+      <figure class="figure white">
+        <div class="picture" id="square">
+          <Mark t={1} />
+          <h1 class="inside">If it looks<br /> simple,<br /> it was hard.</h1>
+          <p class="inside about-post" aria-hidden="true"></p>
+        </div>
+        <figcaption>V.674</figcaption>
+      </figure>
+      <section class="bottom blue" aria-label="Newest posts"><PostList posts={posts.slice(0, 5)} /><a class="more" href="/posts/">All {posts.length} posts</a></section>
+      <section class="bottom white" aria-label="About"><div>{site.about.map((p) => <p>{p}</p>)}<Elsewhere /></div></section>
+    </main>
+  </div>
+  <script is:inline>
+    // First visit only: hide the square until the script below has drawn it. Never for longer than two seconds.
+    if (!sessionStorage.getItem('drawn') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('intro');
+      setTimeout(() => document.documentElement.classList.remove('intro'), 2000);
+    }
+  </script>
+  <script>
+    import { markPath } from '../lib/mark';
+    const root = document.documentElement;
+    const square = document.getElementById('square')!;
+    const path = square.querySelector('path')!;
+
+    if (root.classList.contains('intro')) {
+      sessionStorage.setItem('drawn', '1');
+      const begin = performance.now() + 250;
+      const frame = (now: number) => {
+        const t = Math.min(1, (now - begin) / 1100);
+        path.setAttribute('d', markPath(t));
+        if (t < 1) requestAnimationFrame(frame);
+        else root.classList.remove('intro');
+      };
+      path.setAttribute('d', markPath(0));
+      square.classList.add('drawing');
+      requestAnimationFrame(frame);
+    }
+
+    // Point at a title, and the square says what the post is about
+    const about = square.querySelector('.about-post')!;
+    const list = document.querySelector('.list')!;
+    const show = (e: Event) => {
+      const link = (e.target as Element).closest<HTMLAnchorElement>('a[data-subtitle]');
+      if (link) about.textContent = link.dataset.subtitle!;
+      square.classList.toggle('previewing', !!link);
+    };
+    const hide = () => square.classList.remove('previewing');
+    list.addEventListener('mouseover', show);
+    list.addEventListener('mouseleave', hide);
+    list.addEventListener('focusin', show);
+    list.addEventListener('focusout', hide);
+  </script>
+</Base>

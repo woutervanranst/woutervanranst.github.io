@@ -1,0 +1,6 @@
+---
+import { markPath } from '../lib/mark';
+interface Props { t?: number; stroke?: number; [attribute: string]: unknown }
+const { t = 0, stroke = 0.11, ...rest } = Astro.props;
+---
+<svg viewBox="-.1 -.1 6.2 6.2" fill="none" stroke="currentColor" stroke-width={stroke} stroke-linecap="square" aria-hidden="true" {...rest}><path d={markPath(t)} /></svg>

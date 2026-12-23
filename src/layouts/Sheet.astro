@@ -1,0 +1,33 @@
+---
+/** A white sheet on a blue page: the home page's square, grown big enough to read in. */
+import Base from './Base.astro';
+import Mark from '../components/Mark.astro';
+import Nav from '../components/Nav.astro';
+import { site } from '../lib/site';
+import { getPosts, titleHtml, type Post } from '../lib/posts';
+
+interface Props { title: string; description?: string; post?: Post }
+const { title, description, post } = Astro.props;
+const posts = await getPosts();
+const index = post ? posts.findIndex((p) => p.id === post.id) : 0;
+const start = Math.max(0, Math.min(posts.length - 5, index - 2));
+---
+<Base {title} {description} {post}>
+  <div class="page blue">
+    <header class="phone blue"><a class="name" href="/"><Mark stroke={0.4} data-mark /><span>{site.title}</span></a><Nav /></header>
+    <aside class="side">
+      <a class="name" href="/">{site.title}</a>
+      <Nav />
+      <div class="version" aria-hidden="true"><Mark stroke={0.13} data-mark /><span data-version>V.1</span></div>
+      <nav aria-label="Nearby posts">
+        <ul class="near">
+          {posts.slice(start, start + 5).map((p) => (
+            <li><a href={p.data.permalink} lang={p.data.lang} aria-current={p.id === post?.id ? 'page' : undefined} set:html={titleHtml(p.data.title)} /></li>
+          ))}
+          <li><a class="more" href="/posts/">All {posts.length} posts</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <main class="sheet white" id="main"><slot /></main>
+  </div>
+</Base>

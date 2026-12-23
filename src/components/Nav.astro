@@ -1,0 +1,5 @@
+---
+const at = Astro.url.pathname;
+const links = [['/posts/', 'Posts'], ['/about/', 'About']];
+---
+<nav aria-label="Site">{links.map(([href, label]) => <a href={href} aria-current={at === href ? 'page' : undefined}>{label}</a>)}</nav>

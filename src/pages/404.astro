@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Mark from '../components/Mark.astro';
+import Nav from '../components/Nav.astro';
+import { site } from '../lib/site';
+---
+<Base title="Page not found" description="This page doesn't exist (anymore).">
+  <div class="missing blue">
+    <header class="bar"><a class="name" href="/">{site.title}</a><Nav /></header>
+    <main id="main">
+      <Mark class="tangle" />
+      <h1>Page not found</h1>
+      <p>The page you were looking for isn't here. It may have moved when this blog left WordPress.</p>
+      <p>Try the <a href="/">home page</a> or browse <a href="/posts/">all posts</a>.</p>
+    </main>
+  </div>
+</Base>

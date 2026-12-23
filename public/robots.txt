@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wouteronarchitecture.com/sitemap.xml
+Sitemap: https://wouteronarchitecture.com/Arius7/sitemap.xml
