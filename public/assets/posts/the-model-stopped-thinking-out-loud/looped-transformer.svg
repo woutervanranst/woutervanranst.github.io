@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="312" height="389" viewBox="0 0 312 389" role="img" font-family="'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#0c1a2b">
+<title>Looped transformer</title>
+<desc>The output of the last layer goes back to the first for three rounds. Only the answer is written down.</desc>
+<rect width="312" height="389" fill="#fff"/>
+<text x="0" y="18" font-size="18" font-weight="600" fill="#005ab3">Looped transformer</text>
+<text x="104" y="54" text-anchor="middle">your question</text>
+<path d="M104 62V99" stroke="#0c1a2b" stroke-width="1.5"/><path d="M99 98h10l-5 8z" fill="#0c1a2b"/>
+<rect x="50" y="106" width="108" height="172" fill="#eff5fb"/>
+<rect x="60" y="118" width="88" height="30" fill="#005ab3"/><text x="104" y="138" text-anchor="middle" fill="#fff">layer 1</text><path d="M104 148V155" stroke="#0c1a2b" stroke-width="1.5"/><path d="M99 154h10l-5 8z" fill="#0c1a2b"/>
+<rect x="60" y="162" width="88" height="30" fill="#005ab3"/><text x="104" y="182" text-anchor="middle" fill="#fff">layer 2</text><circle cx="104" cy="204" r="2.2" fill="#005ab3"/><circle cx="104" cy="212" r="2.2" fill="#005ab3"/><circle cx="104" cy="220" r="2.2" fill="#005ab3"/>
+<rect x="60" y="236" width="88" height="30" fill="#005ab3"/><text x="104" y="256" text-anchor="middle" fill="#fff">layer N</text>
+<path d="M104 278V315" stroke="#0c1a2b" stroke-width="1.5"/><path d="M99 314h10l-5 8z" fill="#0c1a2b"/>
+<text x="0" y="338" font-size="14" fill="#53647a">what you can read</text>
+<path d="M104 294H32a14 14 0 0 1-14-14V98a14 14 0 0 1 14-14H94" fill="none" stroke="#005ab3" stroke-width="2" stroke-dasharray="6 5"/><path d="M93 79v10l9-5z" fill="#005ab3"/>
+<rect x="0" y="178" width="36" height="26" fill="#fff"/><text x="18" y="196" text-anchor="middle" fill="#005ab3" font-weight="600">3×</text>
+<g fill="#53647a" font-size="14"><text x="174" y="121">inside, not written</text><g font-style="italic"><text x="174" y="153">1. perm check → fail</text><text x="174" y="181">2. alt: /tmp/bak?</text><text x="174" y="209">3. try</text></g></g>
+<rect x=".75" y="346.75" width="310.5" height="41" fill="#eff5fb" stroke="#005ab3" stroke-width="1.5"/><text x="14" y="371" font-weight="600">Here is the file.</text>
+</svg>

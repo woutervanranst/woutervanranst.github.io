@@ -66,13 +66,26 @@ And it has more control over what it writes. Asked to follow a rule about its ow
 
 OpenAI also tested what that control is good for. It told both models to underperform on purpose on questions about dangerous knowledge, and to hide it. A monitor reading only the chain of thought caught nearly all of Sol's attempts and fewer than 11% of Astra's. Astra was following instructions there, so this is about what it can do; whether it would do it unasked is another question.
 
-The popular explanation is that Astra is a "looped" transformer, which runs its thoughts through the same layers several times before it writes a word. That is [still a rumour](https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and), and OpenAI has not confirmed it.
+The card has good news too. OpenAI found no sign that Astra can hide real reasoning inside innocent-looking text: when a task is hard enough to need notes, the notes are there to read. So the risk is mostly in what it can do without them.
+
+OpenAI at least has the raw reasoning to look at. If you use Astra through the API, you [don't get it](https://developers.openai.com/api/docs/guides/reasoning), only a summary if you ask for one. In AISI's long simulated cyber attacks, up to 80% of those summaries were missing.
+
+The popular explanation for Astra's short notes is that it is a "looped" transformer. An ordinary model runs each token through its stack of layers once. A looped one sends the result back through the same layers a few more times before it writes a word, so it gets extra passes without writing anything down.
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px 24px; margin: 1.6em 0 1em">
+  <img src="/assets/posts/the-model-stopped-thinking-out-loud/normal-transformer.svg" alt="A normal transformer: a question goes through layers 1 to N once per word. You can read all of its notes: Can I open /etc/shadow? No. Is there a backup in /tmp? Try that. Then the answer: Here is the file." style="flex: 1 1 290px; max-width: 312px; max-height: none">
+  <img src="/assets/posts/the-model-stopped-thinking-out-loud/looped-transformer.svg" alt="A looped transformer: a dashed arrow leads from the last layer back to the first, for three rounds. The steps 'perm check, fail', 'alt: /tmp/bak?' and 'try' stay inside. You can only read the answer: Here is the file." style="flex: 1 1 290px; max-width: 312px; max-height: none">
+</div>
+
+*A normal transformer makes one trip through its layers per word, so it works things out on paper. A looped one can go round a few times before it writes. The example is made up, and what really goes round is a long list of numbers. A looped model can still take notes as well.*
+
+The idea is older than Astra: the [Universal Transformer](https://arxiv.org/abs/1807.03819) did it in 2018. That Astra does it too is [still a rumour](https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and), which OpenAI has not confirmed, and it may not explain much. The author of that piece, Sebastian Raschka, thinks the rumour is probably true but doubts that looping does much to hide the reasoning. A [study of small looped models](https://arxiv.org/abs/2610.02741) found that more loops made some tasks harder to monitor, but it found no evidence that looped models are harder to monitor in general.
 
 ## Can't we just read its mind?
 
 My first reaction was to punish the bad thoughts. OpenAI [tried that in 2025](https://arxiv.org/abs/2503.11926). A little pressure helps, but with too much of it the model keeps cheating and stops writing about it. OpenAI says it is "fairly confident" that it put no significant direct pressure of this kind on Astra.
 
-My second reaction was that if the thinking happens in vectors, we can intercept the vectors. That is possible too. The [logit lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens) translates an intermediate state into the words it is closest to. One word is a poor summary of a few thousand numbers, but nobody said it has to be one word: [Patchscopes](https://arxiv.org/abs/2401.06102) puts the vector into a second prompt and lets a model describe what is in it.
+My second reaction was that if the thinking happens in vectors, we can intercept the vectors. That is possible too. The [logit lens](https://www.lesswrong.com/posts/AcKRB8wDpdaN6v6ru/interpreting-gpt-the-logit-lens) translates an intermediate state into the words it is closest to. One word is a poor summary of a few thousand numbers, but nobody said it has to be one word: [Patchscopes](https://arxiv.org/abs/2401.06102) puts the vector into a second prompt and lets a model describe what is in it. Anthropic went further in May and [trained a model to write such a vector out as text](https://www.anthropic.com/research/natural-language-autoencoders). On SWE-bench Verified, a popular coding benchmark, the text suggested that Claude thought it was being tested on 26% of the problems. In real conversations that was under 1%. Anthropic does warn that these texts can be wrong, and that it costs too much to write one for every token of a long session.
 
 But a description leaves things out, and you are asking a model to explain a model. It is a bit like asking a suspect to translate their own diary.
 
