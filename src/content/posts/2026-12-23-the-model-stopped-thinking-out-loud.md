@@ -115,7 +115,7 @@ This is only a suspicion: nobody has shown that Astra is doing what Ava did, and
 
 ## Where I land
 
-I never really was a doomer, just cautious. I expect us to muddle through, because humanity has always fallen on its feet. Some of that is inertia: eight billion people don't change course overnight. But some of it is survivorship bias, since the civilisations that didn't make it are not around to tell us. On that note, maybe we are just really close to the [Great Filter](https://en.wikipedia.org/wiki/Great_Filter), the hurdle that would explain why we haven't heard from anyone else.
+I never really was a doomer, just cautious. I expect us to muddle through, because humanity has always fallen on its feet. Some of that is inertia: eight billion people don't change course overnight. But some of it is probably survivorship bias, since the civilisations that didn't make it are not around to tell us. Maybe we are rubbing up against the [Great Filter](https://en.wikipedia.org/wiki/Great_Filter)?
 
 My mental model did have to go. The chain of thought is what the model wrote down, and it can leave things out.
 
