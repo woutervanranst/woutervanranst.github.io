@@ -14,13 +14,13 @@ The second pass over a post, after [humanizer](../humanizer/SKILL.md). Humanizer
 
 ## How to do the pass
 
-1. **Check for a newer version of the page.** This summary is based on revision 1392949432, read on 23 December 2026.
+1. **Check for a newer version of the page.** This summary is based on revision 1393530099, read on 28 December 2026.
 
    ```sh
    curl -s -A "generic-client/1.0" "https://en.wikipedia.org/w/api.php?action=query&prop=revisions&rvprop=ids|timestamp&format=json&titles=Wikipedia:Signs_of_AI_writing"
    ```
 
-   If the number differs, open `https://en.wikipedia.org/w/index.php?diff=cur&oldid=1392949432` and look for new or changed signs. Apply those too, and update this file with the new revision number. Anyone can edit the page, so skip additions that are jokes or have no examples. No network? Use the checklist below and say so.
+   If the number differs, open `https://en.wikipedia.org/w/index.php?diff=cur&oldid=1393530099` and look for new or changed signs. Apply those too, and update this file with the new revision number. Anyone can edit the page, so skip additions that are jokes or have no examples. No network? Use the checklist below and say so.
 2. **Read the whole post** and list each sign you find with the sentence it is in. Do not only search for words: most signs are about how a sentence is built.
 3. **Fix them.** Say the same thing more plainly. Do not swap a listed word for a fancier synonym.
 4. **Read the post again** from top to bottom. Fixing one sign often creates another, such as a row of short sentences.
@@ -36,8 +36,8 @@ One sign on its own proves nothing. Look for several together, and leave a sente
 
 ## Newer signs (mid-2026 and later)
 
-- **Vocabulary:** challenge, clearer, dependable, echoed, foster, leverage, matters, multifaceted, practical, prioritize, quietly, steady, universally.
-- **Even, short sentences:** nearly every sentence has 8 to 20 words, with only full stops and commas. Mix in longer sentences and other punctuation.
+- **Vocabulary (weak sign):** challenge, clearer, dependable, echoed, foster, leverage, matters, multifaceted, practical, prioritize, quietly, steady, universally. The page has hidden this entry since late December 2026, because its source does not mention these words. Do not rewrite a sentence for one of them alone.
+- **Even, short sentences:** nearly every sentence has 8 to 20 words, with only full stops and commas. This comes from the same hidden entry, so only fix it where a passage reads monotonously. Mix in longer sentences and other punctuation.
 - **Hedging disclaimers:** "X should be treated as … rather than …", "this does not (by itself) establish that …", "should not be confused with". Keep a caveat only if the reader would otherwise believe something false, and say it once.
 - **Correcting nobody:** "Rather than A, it does B" or "It is B rather than A", when nobody claimed A.
 - **Vague links:** "associated with", "connected to", "in connection with". Say what the relation is.
